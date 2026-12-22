@@ -1,0 +1,3963 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "ok": true
+      },
+      "name": "transfer passes every rule",
+      "state": {
+        "amount": "500000000",
+        "from": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6J5N",
+          "addressFrozen": false,
+          "balance": "2000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB6KO"
+        },
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": true
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAX5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromAllowed": true,
+              "toAllowed": false
+            },
+            "irsSet": false,
+            "kind": "transfer_allow",
+            "name": "TransferAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": {
+                "locks": [
+                  {
+                    "amount": "2000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "2000000000"
+              },
+              "period": 100,
+              "toLocks": {
+                "locks": [
+                  {
+                    "amount": "1000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "1000000000"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": "2000000000",
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "1000000000"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2ZMN",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "limits": [
+                {
+                  "counter": {
+                    "deadline": 0,
+                    "value": "0"
+                  },
+                  "duration": 17280,
+                  "value": "1000000000"
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "time_transfers_limits",
+            "name": "TimeTransfersLimitsModule"
+          }
+        ],
+        "operation": "transfer",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDWC6",
+          "addressFrozen": false,
+          "balance": "1000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFO3O"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 1000,
+        "ok": false
+      },
+      "name": "token is paused",
+      "state": {
+        "amount": "500000000",
+        "from": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6J5N",
+          "addressFrozen": false,
+          "balance": "2000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB6KO"
+        },
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": true
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAX5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromAllowed": true,
+              "toAllowed": false
+            },
+            "irsSet": false,
+            "kind": "transfer_allow",
+            "name": "TransferAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": {
+                "locks": [
+                  {
+                    "amount": "2000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "2000000000"
+              },
+              "period": 100,
+              "toLocks": {
+                "locks": [
+                  {
+                    "amount": "1000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "1000000000"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": "2000000000",
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "1000000000"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2ZMN",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "limits": [
+                {
+                  "counter": {
+                    "deadline": 0,
+                    "value": "0"
+                  },
+                  "duration": 17280,
+                  "value": "1000000000"
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "time_transfers_limits",
+            "name": "TimeTransfersLimitsModule"
+          }
+        ],
+        "operation": "transfer",
+        "paused": true,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDWC6",
+          "addressFrozen": false,
+          "balance": "1000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFO3O"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 302,
+        "ok": false
+      },
+      "name": "sender wallet is frozen",
+      "state": {
+        "amount": "500000000",
+        "from": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6J5N",
+          "addressFrozen": true,
+          "balance": "2000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB6KO"
+        },
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": true
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAX5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromAllowed": true,
+              "toAllowed": false
+            },
+            "irsSet": false,
+            "kind": "transfer_allow",
+            "name": "TransferAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": {
+                "locks": [
+                  {
+                    "amount": "2000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "2000000000"
+              },
+              "period": 100,
+              "toLocks": {
+                "locks": [
+                  {
+                    "amount": "1000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "1000000000"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": "2000000000",
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "1000000000"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2ZMN",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "limits": [
+                {
+                  "counter": {
+                    "deadline": 0,
+                    "value": "0"
+                  },
+                  "duration": 17280,
+                  "value": "1000000000"
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "time_transfers_limits",
+            "name": "TimeTransfersLimitsModule"
+          }
+        ],
+        "operation": "transfer",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDWC6",
+          "addressFrozen": false,
+          "balance": "1000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFO3O"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 302,
+        "ok": false
+      },
+      "name": "recipient wallet is frozen",
+      "state": {
+        "amount": "500000000",
+        "from": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6J5N",
+          "addressFrozen": false,
+          "balance": "2000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB6KO"
+        },
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": true
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAX5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromAllowed": true,
+              "toAllowed": false
+            },
+            "irsSet": false,
+            "kind": "transfer_allow",
+            "name": "TransferAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": {
+                "locks": [
+                  {
+                    "amount": "2000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "2000000000"
+              },
+              "period": 100,
+              "toLocks": {
+                "locks": [
+                  {
+                    "amount": "1000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "1000000000"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": "2000000000",
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "1000000000"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2ZMN",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "limits": [
+                {
+                  "counter": {
+                    "deadline": 0,
+                    "value": "0"
+                  },
+                  "duration": 17280,
+                  "value": "1000000000"
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "time_transfers_limits",
+            "name": "TimeTransfersLimitsModule"
+          }
+        ],
+        "operation": "transfer",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDWC6",
+          "addressFrozen": true,
+          "balance": "1000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFO3O"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 303,
+        "ok": false
+      },
+      "name": "part of the sender balance is frozen",
+      "state": {
+        "amount": "500000000",
+        "from": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6J5N",
+          "addressFrozen": false,
+          "balance": "2000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "1800000000",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB6KO"
+        },
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": true
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAX5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromAllowed": true,
+              "toAllowed": false
+            },
+            "irsSet": false,
+            "kind": "transfer_allow",
+            "name": "TransferAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": {
+                "locks": [
+                  {
+                    "amount": "2000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "2000000000"
+              },
+              "period": 100,
+              "toLocks": {
+                "locks": [
+                  {
+                    "amount": "1000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "1000000000"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": "2000000000",
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "1000000000"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2ZMN",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "limits": [
+                {
+                  "counter": {
+                    "deadline": 0,
+                    "value": "0"
+                  },
+                  "duration": 17280,
+                  "value": "1000000000"
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "time_transfers_limits",
+            "name": "TimeTransfersLimitsModule"
+          }
+        ],
+        "operation": "transfer",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDWC6",
+          "addressFrozen": false,
+          "balance": "1000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFO3O"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 303,
+        "ok": false
+      },
+      "name": "amount above balance",
+      "state": {
+        "amount": "3000000000",
+        "from": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6J5N",
+          "addressFrozen": false,
+          "balance": "2000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB6KO"
+        },
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": true
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAX5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromAllowed": true,
+              "toAllowed": false
+            },
+            "irsSet": false,
+            "kind": "transfer_allow",
+            "name": "TransferAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": {
+                "locks": [
+                  {
+                    "amount": "2000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "2000000000"
+              },
+              "period": 100,
+              "toLocks": {
+                "locks": [
+                  {
+                    "amount": "1000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "1000000000"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": "2000000000",
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "1000000000"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2ZMN",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "limits": [
+                {
+                  "counter": {
+                    "deadline": 0,
+                    "value": "0"
+                  },
+                  "duration": 17280,
+                  "value": "1000000000"
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "time_transfers_limits",
+            "name": "TimeTransfersLimitsModule"
+          }
+        ],
+        "operation": "transfer",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDWC6",
+          "addressFrozen": false,
+          "balance": "1000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFO3O"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 321,
+        "ok": false
+      },
+      "name": "recipient has no identity",
+      "state": {
+        "amount": "100000000",
+        "from": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6J5N",
+          "addressFrozen": false,
+          "balance": "2000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB6KO"
+        },
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": []
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": []
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAX5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromAllowed": true,
+              "toAllowed": false
+            },
+            "irsSet": false,
+            "kind": "transfer_allow",
+            "name": "TransferAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": {
+                "locks": [
+                  {
+                    "amount": "2000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "2000000000"
+              },
+              "period": 100,
+              "toLocks": {
+                "locks": [],
+                "totalLocked": "0"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": "2000000000",
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": null
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2ZMN",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "limits": [
+                {
+                  "counter": {
+                    "deadline": 0,
+                    "value": "0"
+                  },
+                  "duration": 17280,
+                  "value": "1000000000"
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "time_transfers_limits",
+            "name": "TimeTransfersLimitsModule"
+          }
+        ],
+        "operation": "transfer",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABHGT6",
+          "addressFrozen": false,
+          "balance": "0",
+          "claims": [],
+          "countries": [],
+          "frozenTokens": "0",
+          "identity": null
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 304,
+        "ok": false
+      },
+      "name": "recipient proof has expired",
+      "state": {
+        "amount": "100000000",
+        "from": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6J5N",
+          "addressFrozen": false,
+          "balance": "2000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB6KO"
+        },
+        "ledger": {
+          "sequence": 1401,
+          "timestamp": 1800002005
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": true
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAX5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromAllowed": true,
+              "toAllowed": false
+            },
+            "irsSet": false,
+            "kind": "transfer_allow",
+            "name": "TransferAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": {
+                "locks": [
+                  {
+                    "amount": "2000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "2000000000"
+              },
+              "period": 100,
+              "toLocks": {
+                "locks": [],
+                "totalLocked": "0"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": "2000000000",
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "0"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2ZMN",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "limits": [
+                {
+                  "counter": {
+                    "deadline": 0,
+                    "value": "0"
+                  },
+                  "duration": 17280,
+                  "value": "1000000000"
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "time_transfers_limits",
+            "name": "TimeTransfersLimitsModule"
+          }
+        ],
+        "operation": "transfer",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABHGT6",
+          "addressFrozen": false,
+          "balance": "0",
+          "claims": [
+            {
+              "data": "000000006b49d3f9000000006b49d7e1",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1800001505,
+              "validation": {
+                "code": 354,
+                "ok": false
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABI7IO"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 304,
+        "ok": false
+      },
+      "name": "recipient proof is from an untrusted issuer",
+      "state": {
+        "amount": "100000000",
+        "from": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6J5N",
+          "addressFrozen": false,
+          "balance": "2000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB6KO"
+        },
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": true
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAX5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromAllowed": true,
+              "toAllowed": false
+            },
+            "irsSet": false,
+            "kind": "transfer_allow",
+            "name": "TransferAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": {
+                "locks": [
+                  {
+                    "amount": "2000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "2000000000"
+              },
+              "period": 100,
+              "toLocks": {
+                "locks": [],
+                "totalLocked": "0"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": "2000000000",
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "0"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2ZMN",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "limits": [
+                {
+                  "counter": {
+                    "deadline": 0,
+                    "value": "0"
+                  },
+                  "duration": 17280,
+                  "value": "1000000000"
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "time_transfers_limits",
+            "name": "TimeTransfersLimitsModule"
+          }
+        ],
+        "operation": "transfer",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABKXA6",
+          "addressFrozen": false,
+          "balance": "0",
+          "claims": [
+            {
+              "data": "000000006b49d3f9000000006d2b0779",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABHGT6",
+              "keyAllowed": false,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536505,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABMPZO"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 304,
+        "ok": false
+      },
+      "name": "issuer signing key was removed",
+      "state": {
+        "amount": "100000000",
+        "from": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6J5N",
+          "addressFrozen": false,
+          "balance": "2000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": false,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "code": 354,
+                "ok": false
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB6KO"
+        },
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": true
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAX5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromAllowed": true,
+              "toAllowed": false
+            },
+            "irsSet": false,
+            "kind": "transfer_allow",
+            "name": "TransferAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": {
+                "locks": [
+                  {
+                    "amount": "2000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "2000000000"
+              },
+              "period": 100,
+              "toLocks": {
+                "locks": [
+                  {
+                    "amount": "1000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "1000000000"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": "2000000000",
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "1000000000"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2ZMN",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "limits": [
+                {
+                  "counter": {
+                    "deadline": 0,
+                    "value": "0"
+                  },
+                  "duration": 17280,
+                  "value": "1000000000"
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "time_transfers_limits",
+            "name": "TimeTransfersLimitsModule"
+          }
+        ],
+        "operation": "transfer",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDWC6",
+          "addressFrozen": false,
+          "balance": "1000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": false,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "code": 354,
+                "ok": false
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFO3O"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 386,
+        "ok": false
+      },
+      "name": "recipient country is not allowed",
+      "state": {
+        "amount": "100000000",
+        "from": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6J5N",
+          "addressFrozen": false,
+          "balance": "2000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB6KO"
+        },
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 276,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 276,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAX5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromAllowed": true,
+              "toAllowed": false
+            },
+            "irsSet": false,
+            "kind": "transfer_allow",
+            "name": "TransferAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": {
+                "locks": [
+                  {
+                    "amount": "2000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "2000000000"
+              },
+              "period": 100,
+              "toLocks": {
+                "locks": [],
+                "totalLocked": "0"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": "2000000000",
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "0"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2ZMN",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "limits": [
+                {
+                  "counter": {
+                    "deadline": 0,
+                    "value": "0"
+                  },
+                  "duration": 17280,
+                  "value": "1000000000"
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "time_transfers_limits",
+            "name": "TimeTransfersLimitsModule"
+          }
+        ],
+        "operation": "transfer",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABHGT6",
+          "addressFrozen": false,
+          "balance": "0",
+          "claims": [
+            {
+              "data": "000000006b49d3f9000000006d2b0779",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536505,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            276
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABI7IO"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 387,
+        "ok": false
+      },
+      "name": "recipient country is restricted",
+      "state": {
+        "amount": "100000000",
+        "from": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6J5N",
+          "addressFrozen": false,
+          "balance": "2000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB6KO"
+        },
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": true
+                },
+                {
+                  "country": 408,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": false
+                },
+                {
+                  "country": 408,
+                  "listed": true
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAX5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromAllowed": true,
+              "toAllowed": false
+            },
+            "irsSet": false,
+            "kind": "transfer_allow",
+            "name": "TransferAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": {
+                "locks": [
+                  {
+                    "amount": "2000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "2000000000"
+              },
+              "period": 100,
+              "toLocks": {
+                "locks": [],
+                "totalLocked": "0"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": "2000000000",
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "0"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2ZMN",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "limits": [
+                {
+                  "counter": {
+                    "deadline": 0,
+                    "value": "0"
+                  },
+                  "duration": 17280,
+                  "value": "1000000000"
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "time_transfers_limits",
+            "name": "TimeTransfersLimitsModule"
+          }
+        ],
+        "operation": "transfer",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABHGT6",
+          "addressFrozen": false,
+          "balance": "0",
+          "claims": [
+            {
+              "data": "000000006b49d3f9000000006d2b0779",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536505,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840,
+            408
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABI7IO"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 388,
+        "ok": false
+      },
+      "name": "neither party is on the transfer allowlist",
+      "state": {
+        "amount": "100000000",
+        "from": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDWC6",
+          "addressFrozen": false,
+          "balance": "1000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFO3O"
+        },
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": true
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAX5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromAllowed": false,
+              "toAllowed": false
+            },
+            "irsSet": false,
+            "kind": "transfer_allow",
+            "name": "TransferAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": {
+                "locks": [
+                  {
+                    "amount": "1000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "1000000000"
+              },
+              "period": 100,
+              "toLocks": {
+                "locks": [],
+                "totalLocked": "0"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": "1000000000",
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "0"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2ZMN",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "limits": [
+                {
+                  "counter": {
+                    "deadline": 0,
+                    "value": "0"
+                  },
+                  "duration": 17280,
+                  "value": "1000000000"
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "time_transfers_limits",
+            "name": "TimeTransfersLimitsModule"
+          }
+        ],
+        "operation": "transfer",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABHGT6",
+          "addressFrozen": false,
+          "balance": "0",
+          "claims": [
+            {
+              "data": "000000006b49d3f9000000006d2b0779",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536505,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABI7IO"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 399,
+        "ok": false
+      },
+      "name": "tokens are still in the lock-up period",
+      "state": {
+        "amount": "2500000000",
+        "from": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6J5N",
+          "addressFrozen": false,
+          "balance": "3000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB6KO"
+        },
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": true
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAX5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromAllowed": true,
+              "toAllowed": false
+            },
+            "irsSet": false,
+            "kind": "transfer_allow",
+            "name": "TransferAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": {
+                "locks": [
+                  {
+                    "amount": "1000000000",
+                    "releaseLedger": 1201
+                  }
+                ],
+                "totalLocked": "1000000000"
+              },
+              "period": 100,
+              "toLocks": {
+                "locks": [
+                  {
+                    "amount": "1000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "1000000000"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": "3000000000",
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "1000000000"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2ZMN",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "limits": [
+                {
+                  "counter": {
+                    "deadline": 0,
+                    "value": "0"
+                  },
+                  "duration": 17280,
+                  "value": "1000000000"
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "time_transfers_limits",
+            "name": "TimeTransfersLimitsModule"
+          }
+        ],
+        "operation": "transfer",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDWC6",
+          "addressFrozen": false,
+          "balance": "1000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFO3O"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 393,
+        "ok": false
+      },
+      "name": "recipient would exceed the balance limit",
+      "state": {
+        "amount": "500000000",
+        "from": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6J5N",
+          "addressFrozen": false,
+          "balance": "2000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB6KO"
+        },
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": true
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAX5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromAllowed": true,
+              "toAllowed": false
+            },
+            "irsSet": false,
+            "kind": "transfer_allow",
+            "name": "TransferAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": {
+                "locks": [
+                  {
+                    "amount": "2000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "2000000000"
+              },
+              "period": 100,
+              "toLocks": {
+                "locks": [
+                  {
+                    "amount": "3800000000",
+                    "releaseLedger": 1201
+                  }
+                ],
+                "totalLocked": "3800000000"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": "2000000000",
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "4800000000"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2ZMN",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "limits": [
+                {
+                  "counter": {
+                    "deadline": 0,
+                    "value": "0"
+                  },
+                  "duration": 17280,
+                  "value": "1000000000"
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "time_transfers_limits",
+            "name": "TimeTransfersLimitsModule"
+          }
+        ],
+        "operation": "transfer",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDWC6",
+          "addressFrozen": false,
+          "balance": "4800000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFO3O"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 383,
+        "ok": false
+      },
+      "name": "sender would exceed the time-window limit",
+      "state": {
+        "amount": "600000000",
+        "from": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6J5N",
+          "addressFrozen": false,
+          "balance": "1400000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB6KO"
+        },
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": true
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAX5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromAllowed": true,
+              "toAllowed": false
+            },
+            "irsSet": false,
+            "kind": "transfer_allow",
+            "name": "TransferAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": {
+                "locks": [
+                  {
+                    "amount": "1400000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "1400000000"
+              },
+              "period": 100,
+              "toLocks": {
+                "locks": [
+                  {
+                    "amount": "1000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "1000000000"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": "1400000000",
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "1600000000"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2ZMN",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "limits": [
+                {
+                  "counter": {
+                    "deadline": 18381,
+                    "value": "600000000"
+                  },
+                  "duration": 17280,
+                  "value": "1000000000"
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "time_transfers_limits",
+            "name": "TimeTransfersLimitsModule"
+          }
+        ],
+        "operation": "transfer",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDWC6",
+          "addressFrozen": false,
+          "balance": "1600000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFO3O"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 398,
+        "ok": false
+      },
+      "name": "module is not bound to the compliance contract",
+      "state": {
+        "amount": "100000000",
+        "from": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6J5N",
+          "addressFrozen": false,
+          "balance": "2000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB6KO"
+        },
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": false,
+            "details": {
+              "fromIdentityBalance": "0",
+              "max": "10000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "0"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          }
+        ],
+        "operation": "transfer",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDWC6",
+          "addressFrozen": false,
+          "balance": "1000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFO3O"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 392,
+        "ok": false
+      },
+      "name": "balance-limit module was added without loading existing balances",
+      "state": {
+        "amount": "100000000",
+        "from": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6J5N",
+          "addressFrozen": false,
+          "balance": "2000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB6KO"
+        },
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": "0",
+              "max": "10000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "0"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          }
+        ],
+        "operation": "transfer",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDWC6",
+          "addressFrozen": false,
+          "balance": "1000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFO3O"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "ok": true
+      },
+      "name": "an unknown module is registered",
+      "state": {
+        "amount": "100000000",
+        "from": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6J5N",
+          "addressFrozen": false,
+          "balance": "2000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB6KO"
+        },
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABHGT6",
+            "codeVerified": null,
+            "complianceBound": false,
+            "details": {},
+            "irsSet": false,
+            "kind": "unknown",
+            "name": "MysteryModule"
+          }
+        ],
+        "operation": "transfer",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDWC6",
+          "addressFrozen": false,
+          "balance": "1000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFO3O"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "ok": true
+      },
+      "name": "mint passes every rule",
+      "state": {
+        "amount": "100000000",
+        "from": null,
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": true
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": null,
+              "period": 100,
+              "toLocks": {
+                "locks": [],
+                "totalLocked": "0"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": null,
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "0"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4BV5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "count": "3000000000",
+              "limit": "10000000000"
+            },
+            "irsSet": false,
+            "kind": "supply_limit",
+            "name": "SupplyLimitModule"
+          }
+        ],
+        "operation": "mint",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABHGT6",
+          "addressFrozen": false,
+          "balance": "0",
+          "claims": [
+            {
+              "data": "000000006b49d3f9000000006d2b0779",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536505,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABI7IO"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 394,
+        "ok": false
+      },
+      "name": "mint would exceed the supply limit",
+      "state": {
+        "amount": "1000000000",
+        "from": null,
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": true
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": null,
+              "period": 100,
+              "toLocks": {
+                "locks": [],
+                "totalLocked": "0"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": null,
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "0"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4BV5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "count": "3000000000",
+              "limit": "3500000000"
+            },
+            "irsSet": false,
+            "kind": "supply_limit",
+            "name": "SupplyLimitModule"
+          }
+        ],
+        "operation": "mint",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABHGT6",
+          "addressFrozen": false,
+          "balance": "0",
+          "claims": [
+            {
+              "data": "000000006b49d3f9000000006d2b0779",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536505,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABI7IO"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 393,
+        "ok": false
+      },
+      "name": "mint would exceed the balance limit",
+      "state": {
+        "amount": "4500000000",
+        "from": null,
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": true
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": null,
+              "period": 100,
+              "toLocks": {
+                "locks": [
+                  {
+                    "amount": "1000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "1000000000"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": null,
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "1000000000"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4BV5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "count": "3000000000",
+              "limit": "10000000000"
+            },
+            "irsSet": false,
+            "kind": "supply_limit",
+            "name": "SupplyLimitModule"
+          }
+        ],
+        "operation": "mint",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDWC6",
+          "addressFrozen": false,
+          "balance": "1000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFO3O"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 321,
+        "ok": false
+      },
+      "name": "mint to a wallet with no identity",
+      "state": {
+        "amount": "100000000",
+        "from": null,
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": []
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": []
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": null,
+              "period": 100,
+              "toLocks": {
+                "locks": [],
+                "totalLocked": "0"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": null,
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": null
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4BV5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "count": "3000000000",
+              "limit": "10000000000"
+            },
+            "irsSet": false,
+            "kind": "supply_limit",
+            "name": "SupplyLimitModule"
+          }
+        ],
+        "operation": "mint",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABHGT6",
+          "addressFrozen": false,
+          "balance": "0",
+          "claims": [],
+          "countries": [],
+          "frozenTokens": "0",
+          "identity": null
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 1000,
+        "ok": false
+      },
+      "name": "mint while the token is paused",
+      "state": {
+        "amount": "100000000",
+        "from": null,
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": true
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": null,
+              "period": 100,
+              "toLocks": {
+                "locks": [
+                  {
+                    "amount": "1000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "1000000000"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": null,
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "1000000000"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4BV5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "count": "3000000000",
+              "limit": "10000000000"
+            },
+            "irsSet": false,
+            "kind": "supply_limit",
+            "name": "SupplyLimitModule"
+          }
+        ],
+        "operation": "mint",
+        "paused": true,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDWC6",
+          "addressFrozen": false,
+          "balance": "1000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFO3O"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 302,
+        "ok": false
+      },
+      "name": "mint to a frozen wallet",
+      "state": {
+        "amount": "100000000",
+        "from": null,
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": true
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 840,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": null,
+              "period": 100,
+              "toLocks": {
+                "locks": [
+                  {
+                    "amount": "1000000000",
+                    "releaseLedger": 1100
+                  }
+                ],
+                "totalLocked": "1000000000"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": null,
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "1000000000"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4BV5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "count": "3000000000",
+              "limit": "10000000000"
+            },
+            "irsSet": false,
+            "kind": "supply_limit",
+            "name": "SupplyLimitModule"
+          }
+        ],
+        "operation": "mint",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDWC6",
+          "addressFrozen": true,
+          "balance": "1000000000",
+          "claims": [
+            {
+              "data": "000000006b49d200000000006d2b0580",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536000,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            840
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFO3O"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    },
+    {
+      "expected": {
+        "code": 386,
+        "ok": false
+      },
+      "name": "mint to a recipient whose country is not allowed",
+      "state": {
+        "amount": "100000000",
+        "from": null,
+        "ledger": {
+          "sequence": 1101,
+          "timestamp": 1800000505
+        },
+        "modules": [
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 276,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_allow",
+            "name": "CountryAllowModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATYON",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "countries": [
+                {
+                  "country": 276,
+                  "listed": false
+                }
+              ]
+            },
+            "irsSet": true,
+            "kind": "country_restrict",
+            "name": "CountryRestrictModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXI7N",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromLocks": null,
+              "period": 100,
+              "toLocks": {
+                "locks": [],
+                "totalLocked": "0"
+              }
+            },
+            "irsSet": false,
+            "kind": "initial_lockup_period",
+            "name": "InitialLockupPeriodModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYRE5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "fromIdentityBalance": null,
+              "max": "5000000000",
+              "presetCompleted": false,
+              "toIdentityBalance": "0"
+            },
+            "irsSet": true,
+            "kind": "max_balance",
+            "name": "MaxBalanceModule"
+          },
+          {
+            "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4BV5",
+            "codeVerified": null,
+            "complianceBound": true,
+            "details": {
+              "count": "3000000000",
+              "limit": "10000000000"
+            },
+            "irsSet": false,
+            "kind": "supply_limit",
+            "name": "SupplyLimitModule"
+          }
+        ],
+        "operation": "mint",
+        "paused": false,
+        "requiredTopics": [
+          {
+            "issuers": [
+              "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M"
+            ],
+            "topic": 1
+          }
+        ],
+        "to": {
+          "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABHGT6",
+          "addressFrozen": false,
+          "balance": "0",
+          "claims": [
+            {
+              "data": "000000006b49d3f9000000006d2b0779",
+              "issuer": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHK3M",
+              "keyAllowed": true,
+              "scheme": 101,
+              "topic": 1,
+              "validUntil": 1831536505,
+              "validation": {
+                "ok": true
+              }
+            }
+          ],
+          "countries": [
+            276
+          ],
+          "frozenTokens": "0",
+          "identity": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABI7IO"
+        },
+        "token": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM"
+      }
+    }
+  ],
+  "generatedBy": "contracts/integration-tests (cargo test)",
+  "upstream": "OpenZeppelin/stellar-contracts v0.8.0"
+}
