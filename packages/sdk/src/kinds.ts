@@ -53,6 +53,8 @@ export interface ModuleInfo {
   hooks: ComplianceHook[];
   /** True when the module looks up identities or countries in the registry. */
   needsIdentityRegistry: boolean;
+  /** True when the module keeps per-token books and refuses hooks (error 398) until its compliance address is set. */
+  needsComplianceAddress: boolean;
   /** What an empty configuration does, so users are warned before registering. */
   emptyBehaviour: string;
 }
@@ -65,6 +67,7 @@ export const MODULES: Record<ModuleKind, ModuleInfo> = {
     description: "Only recipients with at least one country on the list may receive tokens.",
     hooks: ["Transferred", "Created"],
     needsIdentityRegistry: true,
+    needsComplianceAddress: false,
     emptyBehaviour: "An empty list refuses every mint and transfer.",
   },
   country_restrict: {
@@ -74,6 +77,7 @@ export const MODULES: Record<ModuleKind, ModuleInfo> = {
     description: "Recipients with any listed country may not receive tokens.",
     hooks: ["Transferred", "Created"],
     needsIdentityRegistry: true,
+    needsComplianceAddress: false,
     emptyBehaviour: "An empty list blocks no one.",
   },
   initial_lockup_period: {
@@ -83,6 +87,7 @@ export const MODULES: Record<ModuleKind, ModuleInfo> = {
     description: "Newly minted tokens cannot be transferred until a number of ledgers has passed.",
     hooks: ["Transferred", "Created", "Destroyed"],
     needsIdentityRegistry: false,
+    needsComplianceAddress: true,
     emptyBehaviour: "A period of 0 creates no locks.",
   },
   max_balance: {
@@ -92,6 +97,7 @@ export const MODULES: Record<ModuleKind, ModuleInfo> = {
     description: "Caps the total balance each identity may hold across all its wallets.",
     hooks: ["Transferred", "Created", "Destroyed"],
     needsIdentityRegistry: true,
+    needsComplianceAddress: true,
     emptyBehaviour: "A maximum of 0 refuses every mint and transfer.",
   },
   supply_limit: {
@@ -101,6 +107,7 @@ export const MODULES: Record<ModuleKind, ModuleInfo> = {
     description: "Caps the total number of tokens that can exist.",
     hooks: ["Created", "Destroyed"],
     needsIdentityRegistry: false,
+    needsComplianceAddress: true,
     emptyBehaviour: "A limit of 0 refuses every mint.",
   },
   time_transfers_limits: {
@@ -110,6 +117,7 @@ export const MODULES: Record<ModuleKind, ModuleInfo> = {
     description: "Caps how much each identity may send within a rolling window of ledgers.",
     hooks: ["Transferred"],
     needsIdentityRegistry: true,
+    needsComplianceAddress: true,
     emptyBehaviour: "No windows means no limit.",
   },
   transfer_allow: {
@@ -119,6 +127,7 @@ export const MODULES: Record<ModuleKind, ModuleInfo> = {
     description: "A transfer passes only when the sender or the recipient is on the allowlist.",
     hooks: ["Transferred"],
     needsIdentityRegistry: false,
+    needsComplianceAddress: false,
     emptyBehaviour: "An empty allowlist refuses every regular transfer.",
   },
 };

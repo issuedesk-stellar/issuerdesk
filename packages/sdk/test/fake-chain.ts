@@ -108,6 +108,10 @@ export class FakeChain implements ChainClient {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const a = args as any[];
 
+    const override = (s.overrides as Record<string, unknown> | undefined)?.[method];
+    if (override instanceof ContractPanic) throw override;
+    if (override !== undefined) return override;
+
     switch (method) {
       // AccessControl / Ownable
       case "get_admin":
@@ -180,8 +184,9 @@ export class FakeChain implements ChainClient {
         return map<string[]>("hooks")[(a[0] as unknown as string[])[0]!] ?? [];
       // Token
       case "name":
-        if (c.kind !== "token") return MODULE_NAMES[c.kind] ?? "";
-        return c.args[0];
+        if (c.kind === "token") return c.args[0];
+        if (MODULE_NAMES[c.kind]) return MODULE_NAMES[c.kind];
+        throw new Error(`HostError: ${c.kind} has no function name`);
       case "symbol":
         return c.args[1];
       case "decimals":
@@ -277,8 +282,9 @@ export class FakeChain implements ChainClient {
   }
 
   async contractInstanceTtl(contractId: string): Promise<EntryTtl> {
-    return this.contracts.has(contractId)
-      ? { exists: true, liveUntilLedger: this.ledger + 500_000 }
+    const c = this.contracts.get(contractId);
+    return c
+      ? { exists: true, liveUntilLedger: (c.state.liveUntil as number | undefined) ?? this.ledger + 3_000_000 }
       : { exists: false, liveUntilLedger: null };
   }
 
@@ -288,7 +294,7 @@ export class FakeChain implements ChainClient {
 
   async contractWasmHash(contractId: string): Promise<string | null> {
     const c = this.contracts.get(contractId);
-    return c ? WASM[c.kind].sha256 : null;
+    return c ? ((c.state.wasmHash as string | undefined) ?? WASM[c.kind].sha256) : null;
   }
 
   async readPersistentEntry(contractId: string, key: xdr.ScVal): Promise<xdr.ScVal | null> {
@@ -301,6 +307,12 @@ export class FakeChain implements ChainClient {
 
   async latestLedger(): Promise<number> {
     return this.ledger;
+  }
+
+  /** Test helper: make `method` on a contract return `value` (or throw a ContractPanic). */
+  override(contractId: string, method: string, value: unknown): void {
+    const st = this.get(contractId).state;
+    ((st.overrides ??= {}) as Record<string, unknown>)[method] = value;
   }
 
   /** Test helper: remove a binding or setting to simulate a broken deployment. */
