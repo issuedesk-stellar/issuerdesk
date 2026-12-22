@@ -1,0 +1,27 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      dev-dependencies:
+        dependency-type: development
+    ignore:
+      # Pinned on purpose to the versions the contracts and docs target; bump together, by hand.
+      - dependency-name: "@stellar/stellar-sdk"
+      - dependency-name: "next"
+      - dependency-name: "eslint-config-next"
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      # The contracts must match the OpenZeppelin release they are copied from.
+      - dependency-name: "soroban-sdk"
+      - dependency-name: "stellar-*"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

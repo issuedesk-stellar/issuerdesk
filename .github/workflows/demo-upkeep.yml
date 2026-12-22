@@ -1,0 +1,53 @@
+name: Demo token upkeep
+
+# Keeps the testnet demo token usable and its audit log complete:
+# - saves its chain events to deployments/testnet-log.json (RPC keeps about
+#   7 days of events, so this must run at least weekly);
+# - extends the storage TTL of its contracts, paid by a throwaway key that
+#   Friendbot funds, so no secret is stored.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: demo-upkeep
+  cancel-in-progress: false
+
+jobs:
+  upkeep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:packages
+      - name: Export the demo log
+        run: |
+          token=$(jq -r '.token.address' deployments/testnet.json)
+          node packages/cli/dist/index.js log-export "$token" --network testnet --out deployments/testnet-log.json
+      - name: Extend storage TTL
+        run: |
+          token=$(jq -r '.token.address' deployments/testnet.json)
+          identities=$(jq -r '.demoInvestors[].identity' deployments/testnet.json | sort -u)
+          # shellcheck disable=SC2086
+          node packages/cli/dist/index.js extend-ttl "$token" --network testnet --days 14 --fund-payer --extra $identities
+      - name: Commit the log if it changed
+        run: |
+          if git diff --quiet -- deployments/testnet-log.json; then
+            echo "No new events."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deployments/testnet-log.json
+          git commit -m "Save demo token events"
+          git push

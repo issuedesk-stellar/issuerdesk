@@ -43,3 +43,57 @@ jobs:
           node-version-file: .nvmrc
       # Rebuilds every contract and fails if the committed WASM or hashes differ.
       - run: scripts/build-contracts.sh --check
+
+  js:
+    name: TypeScript (lint, typecheck, unit tests, build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:packages
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      # Production build of the web app, for testnet as deployed.
+      - run: pnpm --filter @issuerdesk/web run build
+
+  e2e:
+    name: End-to-end (local network)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: .github/scripts/start-quickstart.sh
+      - run: pnpm build:packages
+      # Deploys the demo token on the local network with the CLI (writes deployments/local.json).
+      - run: node packages/cli/dist/index.js demo-setup --network local
+        env:
+          ISSUERDESK_ROOT: ${{ github.workspace }}
+      # SDK against the real network: deployment with resume, and the checker against the contracts.
+      - run: pnpm --filter @issuerdesk/sdk run test:live
+        env:
+          ISSUERDESK_NETWORK: local
+      - run: pnpm --filter @issuerdesk/web run build
+        env:
+          NEXT_PUBLIC_ISSUERDESK_NETWORK: local
+      - run: pnpm --filter @issuerdesk/web exec playwright install --with-deps chromium
+      - run: pnpm --filter @issuerdesk/web run test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: playwright-report
+          path: |
+            apps/web/playwright-report
+            apps/web/test-results
+          retention-days: 7

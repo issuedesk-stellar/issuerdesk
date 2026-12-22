@@ -1,0 +1,32 @@
+name: Live testnet tests
+
+# Runs against the public Stellar testnet, so it is kept out of the pull
+# request checks (testnet can be slow, rate-limited or reset).
+
+on:
+  schedule:
+    - cron: "43 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testnet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:packages
+      - name: Health check of the demo token
+        run: node packages/cli/dist/index.js discover "$(jq -r '.token.address' deployments/testnet.json)" --network testnet
+      # A full deployment with resume, and the checker against the demo token.
+      - run: pnpm --filter @issuerdesk/sdk run test:live
+        env:
+          ISSUERDESK_NETWORK: testnet

@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest something IssuerDesk should do.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Contracts or docs involved
+      description: Contract functions, SEP-57 sections or Stellar docs this relies on, if you know them.
