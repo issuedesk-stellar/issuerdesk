@@ -14,6 +14,8 @@ const TABS = [
   ["/investors", "Investors"],
   ["/rules", "Rules"],
   ["/check", "Check a transfer"],
+  ["/operations", "Operations"],
+  ["/log", "Log"],
 ] as const;
 
 export default function TokenLayout({ params, children }: { params: Promise<{ id: string }>; children: ReactNode }) {

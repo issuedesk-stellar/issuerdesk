@@ -8,6 +8,7 @@ import { network } from "@/lib/config";
 import { useWallet } from "@/lib/wallet";
 
 import { Button, Input, Notice } from "./ui";
+import { WalletBalances } from "./wallet-balances";
 
 export function WalletMenu() {
   const w = useWallet();
@@ -45,6 +46,7 @@ export function WalletMenu() {
               <p className="mono text-xs" data-testid="wallet-address">
                 {w.address}
               </p>
+              <WalletBalances />
               {w.kind === "memory" && w.memorySecret && (
                 <Notice tone="warn">
                   This key exists only in this tab and is gone when you close or reload it. Download it if you want to keep using this account.

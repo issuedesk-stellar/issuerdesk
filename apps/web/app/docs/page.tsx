@@ -88,7 +88,7 @@ export default function Docs() {
             <li>The sender, then the recipient, is registered (321) and holds a valid proof for every required topic (304).</li>
             <li>Each rule module registered for transfers runs in order; the first refusal stops the transfer.</li>
           </ol>
-          <p>A mint runs the same steps for the recipient only, then the modules registered for mints. Forced transfers and recoveries skip the pause, freeze and most rules.</p>
+          <p>A mint runs the same steps for the recipient only, then the modules registered for mints. Forced transfers and recoveries skip the pause and freeze checks and check only the recipient&apos;s identity; rule modules do not refuse them, and modules that keep totals update their books.</p>
         </Section>
 
         <Section id="rules" title="The seven rules">

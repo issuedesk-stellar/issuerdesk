@@ -24,3 +24,10 @@ export function explainError(e: unknown): string {
   if (e instanceof ContractCallError) return msg;
   return msg.length > 300 ? `${msg.slice(0, 300)}…` : msg;
 }
+
+/** Simulates one call as `address` and phrases the outcome for a confirm dialog. */
+export async function simulateCall(address: string, call: Call): Promise<{ ok: boolean; message: string }> {
+  const r = await chain().simulate(address, toOperation(call));
+  if (r.ok) return { ok: true, message: "it would succeed." };
+  return { ok: false, message: explainError(new Error(r.message)) };
+}

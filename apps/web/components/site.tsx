@@ -17,6 +17,9 @@ export function Header() {
           </span>
         </div>
         <nav aria-label="Main" className="flex flex-wrap items-center gap-1 text-sm">
+          <Link href="/deploy" className="rounded px-2 py-1.5 hover:bg-slate-100">
+            Deploy
+          </Link>
           <Link href="/docs" className="rounded px-2 py-1.5 hover:bg-slate-100">
             Docs
           </Link>

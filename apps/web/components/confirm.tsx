@@ -21,14 +21,27 @@ export interface ConfirmSpec {
   askReason?: boolean;
   danger?: boolean;
   confirmLabel?: string;
+  /**
+   * Runs before signing, as the connected wallet (normally a network
+   * simulation of the real call). A refusal blocks the sign button.
+   */
+  precheck?: (address: string) => Promise<Precheck>;
   /** Runs the transaction(s). Receives the reason. */
   run: (signer: Signer, reason: string) => Promise<TxResult | TxResult[] | void>;
   onDone?: (result: TxResult[], reason: string) => void;
 }
 
+export interface Precheck {
+  ok: boolean;
+  message: string;
+  /** Extra explanation, such as the failing check and its fix. */
+  detail?: ReactNode;
+}
+
 /** A dialog that summarises an action, checks what the spec requires, then signs. */
 export function ConfirmDialog({ spec, onClose }: { spec: ConfirmSpec; onClose: () => void }) {
-  const { signer } = useWallet();
+  const { signer, address } = useWallet();
+  const [pre, setPre] = useState<Precheck | null>(null);
   const [typed, setTyped] = useState("");
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
@@ -43,6 +56,19 @@ export function ConfirmDialog({ spec, onClose }: { spec: ConfirmSpec; onClose: (
     dialog.current?.querySelector<HTMLElement>("input, textarea, button")?.focus();
     return () => window.removeEventListener("keydown", onKey);
   }, [busy, onClose]);
+
+  useEffect(() => {
+    if (!spec.precheck || !address) return;
+    let live = true;
+    spec.precheck(address).then(
+      (r) => live && setPre(r),
+      (e: unknown) => live && setPre({ ok: false, message: explainError(e) }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [spec, address]);
+  const preOk = !spec.precheck || (pre?.ok ?? false);
 
   const typedOk = !spec.typeToConfirm || typed.trim() === spec.typeToConfirm.value;
   const reasonOk = !spec.askReason || reason.trim().length >= 3;
@@ -98,6 +124,12 @@ export function ConfirmDialog({ spec, onClose }: { spec: ConfirmSpec; onClose: (
               </Field>
             )}
             {!signer && <Notice tone="warn">Connect a wallet to sign.</Notice>}
+            {spec.precheck && signer && (
+              <div className={`rounded-md p-2 text-sm ${pre === null ? "bg-slate-50" : pre.ok ? "bg-green-50 text-green-900" : "bg-red-50 text-red-900"}`} role="status" data-testid="confirm-precheck">
+                {pre === null ? "Simulating on the network…" : pre.ok ? `Simulation: ${pre.message}` : `Would be refused: ${pre.message}`}
+                {pre?.detail}
+              </div>
+            )}
             {error && (
               <p role="alert" className="rounded-md bg-red-50 p-2 text-sm text-red-800">
                 {error}
@@ -107,7 +139,7 @@ export function ConfirmDialog({ spec, onClose }: { spec: ConfirmSpec; onClose: (
               <Button variant="secondary" onClick={onClose} disabled={busy}>
                 Cancel
               </Button>
-              <Button variant={spec.danger ? "danger" : "primary"} onClick={() => void confirm()} disabled={!signer || !typedOk || !reasonOk} busy={busy} data-testid="confirm-submit">
+              <Button variant={spec.danger ? "danger" : "primary"} onClick={() => void confirm()} disabled={!signer || !typedOk || !reasonOk || !preOk} busy={busy} data-testid="confirm-submit">
                 {busy ? "Waiting for signature and network…" : (spec.confirmLabel ?? "Sign and send")}
               </Button>
             </div>
