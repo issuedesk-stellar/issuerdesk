@@ -1,0 +1,75 @@
+{
+  "source": "OpenZeppelin/stellar-contracts v0.8.0 examples/rwa",
+  "contracts": {
+    "claim_topics_and_issuers": {
+      "file": "rwa_claim_topics_and_issuers_example.wasm",
+      "sha256": "c0c1c70e6a60c92b96b0f33f4f7fe2ac663da57bbaf9c344e5b7e4f6d5e423c2",
+      "bytes": 24071
+    },
+    "claim_issuer": {
+      "file": "rwa_claim_issuer_example.wasm",
+      "sha256": "52c4bae1b8f1ea6a598983922fe073af2234439479bb0a39408e2ae8f14bb3db",
+      "bytes": 13549
+    },
+    "identity": {
+      "file": "rwa_identity_example.wasm",
+      "sha256": "47f85502db85ac6ccef5186776c11113113d80fab2bd468e21e838f09ac28b41",
+      "bytes": 10624
+    },
+    "identity_registry": {
+      "file": "rwa_identity_registry_example.wasm",
+      "sha256": "baadd4ad01c71626106dfa9fdc313a75910427f5280851fbfc74dfb5e9dde71d",
+      "bytes": 19036
+    },
+    "identity_verifier": {
+      "file": "rwa_identity_verifier_example.wasm",
+      "sha256": "f2dc28d7767d276763f6507de5832923aef138c40889b09ddbb12af157da46dc",
+      "bytes": 19694
+    },
+    "compliance": {
+      "file": "rwa_compliance_example.wasm",
+      "sha256": "188959259de5c9ffa6572be86cc2897019b4f58ad7e40c67944bffc7b89095f5",
+      "bytes": 30315
+    },
+    "token": {
+      "file": "rwa_token_example.wasm",
+      "sha256": "faee2f10730a48af2fc0a4baac7378906301f357000f4babf937e22dbcc11165",
+      "bytes": 41660
+    },
+    "country_allow": {
+      "file": "compliance_country_allow.wasm",
+      "sha256": "12c406ed8d4dbba09398d52567efff9daa06a17cae6201aa8b8079c489adcdb7",
+      "bytes": 28431
+    },
+    "country_restrict": {
+      "file": "compliance_country_restrict.wasm",
+      "sha256": "e7c3ec90ef3755c9da7eeec9f48f4414f31e1791a531b54d5b2a20313d997074",
+      "bytes": 28499
+    },
+    "initial_lockup_period": {
+      "file": "compliance_initial_lockup_period.wasm",
+      "sha256": "ceaeecf0ce36a9a87ebe21062934818da47bf736669ab7cc667d63b01247b5e1",
+      "bytes": 30285
+    },
+    "max_balance": {
+      "file": "compliance_max_balance.wasm",
+      "sha256": "62f66662b62f6f5dbe991904f9a0429cf91b25cab015b0d7b18a25b5a1a2bdd6",
+      "bytes": 27638
+    },
+    "supply_limit": {
+      "file": "compliance_supply_limit.wasm",
+      "sha256": "ff346d352bd80d9c8b5b3ce09eb087af136df3ed17f964f110b3cbbf45782b28",
+      "bytes": 25602
+    },
+    "time_transfers_limits": {
+      "file": "compliance_time_transfers_limits.wasm",
+      "sha256": "c369482e92081b30967ecffcd31c75791d6266c1d562cbc92dbcb31735a7d53a",
+      "bytes": 28615
+    },
+    "transfer_allow": {
+      "file": "compliance_transfer_allow.wasm",
+      "sha256": "0fa2cb340b3056ba15e4d5fbfa6d5ebc8cfaae250391278736b801599ba89a09",
+      "bytes": 24607
+    }
+  }
+}
