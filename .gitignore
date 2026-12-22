@@ -1,0 +1,25 @@
+# Rust
+/target
+# Node
+node_modules/
+.pnpm-store/
+.next/
+out/
+dist/
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+# Local environment and keys
+.env
+.env.*
+!.env.example
+*.key.json
+.issuerdesk/
+.stellar/
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+# Soroban test snapshots
+test_snapshots/
