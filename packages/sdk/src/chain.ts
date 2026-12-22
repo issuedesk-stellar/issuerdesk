@@ -49,6 +49,8 @@ export interface ChainClient {
   /** Reads a raw persistent storage value of a contract, or null when absent. */
   readPersistentEntry(contractId: string, key: xdr.ScVal): Promise<xdr.ScVal | null>;
   latestLedger(): Promise<number>;
+  /** Latest ledger sequence and its close time in Unix seconds (what contracts see as the timestamp). */
+  latestLedgerInfo(): Promise<{ sequence: number; timestamp: number }>;
   submit(signer: Signer, op: xdr.Operation): Promise<TxResult>;
 }
 
@@ -75,7 +77,12 @@ export class RpcChain implements ChainClient {
   }
 
   async simulate(source: string, op: xdr.Operation): Promise<ReadResult<xdr.ScVal | undefined>> {
-    const sim = await this.server.simulateTransaction(this.buildTx(source, op));
+    const sim = await withRetry(async () => {
+      const r = await this.server.simulateTransaction(this.buildTx(source, op));
+      // A rate-limited preflight can come back as a simulation error rather than an HTTP error.
+      if (rpc.Api.isSimulationError(r) && TRANSIENT.test(r.error)) throw new Error(r.error);
+      return r;
+    });
     if (rpc.Api.isSimulationError(sim)) {
       return { ok: false, code: parseContractErrorCode(sim.error), message: sim.error };
     }
@@ -110,7 +117,7 @@ export class RpcChain implements ChainClient {
   }
 
   async entryTtl(key: xdr.LedgerKey): Promise<EntryTtl> {
-    const res = await this.server.getLedgerEntries(key);
+    const res = await withRetry(() => this.server.getLedgerEntries(key));
     const entry = res.entries[0];
     if (!entry) return { exists: false, liveUntilLedger: null };
     return { exists: true, liveUntilLedger: entry.liveUntilLedgerSeq ?? null };
@@ -133,7 +140,7 @@ export class RpcChain implements ChainClient {
   }
 
   async contractWasmHash(contractId: string): Promise<string | null> {
-    const res = await this.server.getLedgerEntries(this.instanceKey(contractId));
+    const res = await withRetry(() => this.server.getLedgerEntries(this.instanceKey(contractId)));
     const entry = res.entries[0];
     if (!entry) return null;
     const data = entry.val;
@@ -153,14 +160,19 @@ export class RpcChain implements ChainClient {
         durability: xdr.ContractDataDurability.persistent,
       }),
     );
-    const res = await this.server.getLedgerEntries(ledgerKey);
+    const res = await withRetry(() => this.server.getLedgerEntries(ledgerKey));
     const entry = res.entries[0];
     if (!entry || entry.val.type !== "contractData") return null;
     return entry.val.contractData.val;
   }
 
   async latestLedger(): Promise<number> {
-    return (await this.server.getLatestLedger()).sequence;
+    return (await withRetry(() => this.server.getLatestLedger())).sequence;
+  }
+
+  async latestLedgerInfo(): Promise<{ sequence: number; timestamp: number }> {
+    const l = await withRetry(() => this.server.getLatestLedger());
+    return { sequence: l.sequence, timestamp: Number(l.closeTime) };
   }
 
   /**
@@ -178,7 +190,7 @@ export class RpcChain implements ChainClient {
         .addOperation(op)
         .setTimeout(300)
         .build();
-      const sim = await this.server.simulateTransaction(tx);
+      const sim = await withRetry(() => this.server.simulateTransaction(tx));
       if (rpc.Api.isSimulationError(sim)) throw new ContractCallError(sim.error);
       if (rpc.Api.isSimulationRestore(sim)) {
         await this.restore(signer, sim.restorePreamble);
@@ -214,7 +226,7 @@ export class RpcChain implements ChainClient {
       .addOperation(Operation.extendFootprintTtl({ extendTo: ledgers }))
       .setTimeout(300)
       .build();
-    const sim = await this.server.simulateTransaction(tx);
+    const sim = await withRetry(() => this.server.simulateTransaction(tx));
     if (rpc.Api.isSimulationError(sim)) throw new ContractCallError(sim.error);
     return this.signAndSend(signer, rpc.assembleTransaction(tx, sim).build());
   }
@@ -262,4 +274,23 @@ export async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T, in
   });
   await Promise.all(workers);
   return out;
+}
+
+const TRANSIENT = /queue full|retry later|too many requests|\b429\b|\b502\b|\b503\b|\b504\b|ECONNRESET|ETIMEDOUT|socket hang up|network error|fetch failed/i;
+
+/**
+ * Retries an RPC request that failed for a temporary reason (rate limits,
+ * gateway errors, dropped connections) with exponential backoff. Other errors
+ * are thrown at once. Public testnet RPC rate-limits bursts of simulations.
+ */
+export async function withRetry<T>(fn: () => Promise<T>, attempts = 5, baseMs = 500): Promise<T> {
+  for (let i = 0; ; i++) {
+    try {
+      return await fn();
+    } catch (err) {
+      const msg = err instanceof Error ? `${err.message} ${String((err as { response?: { status?: number } }).response?.status ?? "")}` : String(err);
+      if (i + 1 >= attempts || !TRANSIENT.test(msg)) throw err;
+      await new Promise((r) => setTimeout(r, baseMs * 2 ** i + Math.floor(Math.random() * 200)));
+    }
+  }
 }

@@ -20,3 +20,7 @@ export * from "./deploy/runner.js";
 export * from "./deploy/steps.js";
 export * from "./investors.js";
 export * from "./discovery.js";
+export * from "./checker/state.js";
+export * from "./checker/evaluate.js";
+export * from "./checker/reader.js";
+export * from "./checker/check.js";

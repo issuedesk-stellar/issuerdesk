@@ -309,6 +309,10 @@ export class FakeChain implements ChainClient {
     return this.ledger;
   }
 
+  async latestLedgerInfo(): Promise<{ sequence: number; timestamp: number }> {
+    return { sequence: this.ledger, timestamp: 1_800_000_000 + this.ledger * 5 };
+  }
+
   /** Test helper: make `method` on a contract return `value` (or throw a ContractPanic). */
   override(contractId: string, method: string, value: unknown): void {
     const st = this.get(contractId).state;

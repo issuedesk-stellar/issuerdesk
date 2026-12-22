@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { Command } from "commander";
 
+import { check } from "./commands/check.js";
 import { demoSetup } from "./commands/demo-setup.js";
 import { discover } from "./commands/discover.js";
 import { extendTtl } from "./commands/extend-ttl.js";
@@ -33,6 +34,19 @@ program
   .option("--days <n>", "new time to live in days", (v) => Number(v), 14)
   .option("--extra <contracts...>", "more contracts to extend, such as investor identity contracts", [])
   .action(async (token: string, opts: { network: string; days: number; extra: string[] }) => extendTtl({ ...opts, token }));
+
+program
+  .command("check")
+  .description("Explain whether a transfer (or mint) would go through, rule by rule, then simulate it. Exits with 1 when refused.")
+  .argument("<token>", "token contract address (C...)")
+  .requiredOption("--to <wallet>", "recipient wallet")
+  .requiredOption("--amount <amount>", "amount in tokens, e.g. 12.5")
+  .option("--from <wallet>", "sender wallet (transfers)")
+  .option("--mint", "check a mint instead of a transfer", false)
+  .option("--operator <wallet>", "account that would mint (defaults to the token admin)")
+  .option("-n, --network <name>", "testnet or local", "testnet")
+  .option("--json", "print the full result as JSON", false)
+  .action(async (token: string, opts: Omit<Parameters<typeof check>[0], "token">) => check({ ...opts, token }));
 
 program.parseAsync().catch((err: unknown) => {
   process.stderr.write(`${err instanceof Error ? err.message : String(err)}\n`);
