@@ -76,7 +76,7 @@ export default function CheckPage() {
             IssuerDesk reads every value the token, identity verifier and rule modules look at, explains each check, and then simulates the real operation on the network. The
             simulation is the final answer. Nothing is signed or sent.
           </p>
-          <div className="grid gap-3 sm:grid-cols-[10rem,1fr]">
+          <div className="grid gap-3 sm:grid-cols-[10rem_1fr]">
             <Field htmlFor={`${fid}-op`} label="Operation">
               <Select id={`${fid}-op`} value={operation} onChange={(e) => setOperation(e.target.value as "transfer" | "mint")}>
                 <option value="transfer">Transfer</option>
@@ -91,7 +91,7 @@ export default function CheckPage() {
               <p className="self-end pb-2 text-xs text-slate-600">The mint is simulated as {address ? "your connected wallet" : "the token admin"}.</p>
             )}
           </div>
-          <div className="grid gap-3 sm:grid-cols-[1fr,12rem]">
+          <div className="grid gap-3 sm:grid-cols-[1fr_12rem]">
             <Field htmlFor={`${fid}-to`} label="To">
               <Input id={`${fid}-to`} value={to} onChange={(e) => setTo(e.target.value)} placeholder="G..." className="mono" spellCheck={false} data-testid="check-to" />
             </Field>

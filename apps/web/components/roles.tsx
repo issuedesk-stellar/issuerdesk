@@ -34,7 +34,7 @@ export function RoleNeeded({ action, module }: { action: Action; module?: string
   const { ok, loading } = useAllowed(action, module);
   const text = describeRequirement(ACTION_REQUIREMENTS[action]);
   return (
-    <span className="inline-flex flex-wrap items-center gap-1.5 text-xs text-slate-700">
+    <span className="flex flex-wrap items-center gap-1.5 text-xs text-slate-700">
       {text}
       {address && !loading && <Badge tone={ok ? "green" : "red"}>{ok ? "You have it" : "You don't have it"}</Badge>}
     </span>

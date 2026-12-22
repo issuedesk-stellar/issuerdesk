@@ -236,7 +236,7 @@ export default function DeployPage() {
       </Card>
 
       <Card title="2. Token">
-        <div className="grid gap-3 sm:grid-cols-[1fr,12rem]">
+        <div className="grid gap-3 sm:grid-cols-[1fr_12rem]">
           <Field htmlFor={`${id}-n`} label="Name" hint="Public on the network. Use a product name, not a person's name.">
             <Input id={`${id}-n`} value={draft.name} onChange={(e) => set({ name: e.target.value })} maxLength={64} data-testid="deploy-name" />
           </Field>

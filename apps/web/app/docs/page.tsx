@@ -29,7 +29,7 @@ const TOC = [
 
 export default function Docs() {
   return (
-    <div className="grid gap-8 lg:grid-cols-[14rem,1fr]">
+    <div className="grid gap-8 lg:grid-cols-[14rem_1fr]">
       <nav aria-label="On this page" className="text-sm lg:sticky lg:top-4 lg:self-start">
         <p className="mb-2 font-medium">On this page</p>
         <ul className="space-y-1">

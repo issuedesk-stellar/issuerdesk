@@ -144,7 +144,7 @@ function ModuleFields({ id, value, onChange, decimals }: { id: string; value: Mo
       return (
         <div className="space-y-3">
           {value.limits.map((l, i) => (
-            <div key={i} className="grid items-end gap-2 sm:grid-cols-[1fr,1fr,auto]">
+            <div key={i} className="grid items-end gap-2 sm:grid-cols-[1fr_1fr_auto]">
               <Field htmlFor={`${id}-d${i}`} label="Window (ledgers)" hint="17,280 ≈ 1 day">
                 <Input
                   id={`${id}-d${i}`}

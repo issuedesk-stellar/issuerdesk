@@ -125,7 +125,7 @@ function InvestorStatus({ wallet, recoveredFrom }: { wallet: string; recoveredFr
           </span>
         )}
       </div>
-      <dl className="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-[auto,1fr]">
+      <dl className="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-[auto_1fr]">
         <dt className="text-slate-600">Balance</dt>
         <dd>
           {formatAmount(v.balance, t.decimals)} {t.symbol}

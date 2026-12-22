@@ -49,7 +49,7 @@ export default function Overview() {
       {confirm.node}
       <div className="grid gap-4 md:grid-cols-3">
         <Card title="Token">
-          <dl className="grid grid-cols-[auto,1fr] gap-x-4 gap-y-1.5 text-sm">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
             <dt className="text-slate-600">Total supply</dt>
             <dd data-testid="total-supply">
               {formatAmount(t.totalSupply, t.decimals)} {t.symbol}
