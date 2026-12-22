@@ -1,0 +1,1285 @@
+{
+  "version": 1,
+  "network": "testnet",
+  "token": "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S",
+  "completeFrom": 6379061,
+  "throughLedger": 6382050,
+  "exportedAt": "2026-12-22T10:05:11.923Z",
+  "events": [
+    {
+      "id": "0027397858374250496-0000000000",
+      "ledger": 6379061,
+      "closedAt": "2026-12-22T05:56:02Z",
+      "txHash": "6b9a8b5ba543257742cbf6f59a197e17f5d9c7fbbcda2f8b11ee1cd89ea6c1ba",
+      "contract": "CCFGRFCNFVGSVGMHKEZXPK2A4P5TMJJLUEONTXG3VLUKKJKIV3O6PTKE",
+      "source": "claim_topics_and_issuers",
+      "name": "role_granted",
+      "category": "roles",
+      "summary": "Granted role \"manager\" to GDWJ…EIUQ on the claim topics and issuers.",
+      "parties": [
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "topics": [
+        "manager",
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "data": {
+        "caller": "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      }
+    },
+    {
+      "id": "0027397862669258752-0000000000",
+      "ledger": 6379062,
+      "closedAt": "2026-12-22T05:56:07Z",
+      "txHash": "c851965d619258c9246bfb59fa979b1c46d66b0007d99ce4403515c33965b5aa",
+      "contract": "CCFGRFCNFVGSVGMHKEZXPK2A4P5TMJJLUEONTXG3VLUKKJKIV3O6PTKE",
+      "source": "claim_topics_and_issuers",
+      "name": "claim_topic_added",
+      "category": "proofs",
+      "summary": "Required proof topic 1.",
+      "parties": [],
+      "topics": [
+        1
+      ],
+      "data": {}
+    },
+    {
+      "id": "0027397871259148288-0000000000",
+      "ledger": 6379064,
+      "closedAt": "2026-12-22T05:56:17Z",
+      "txHash": "eae0e1e885e63a5a39c6d62e290f558411c30c17e334ce487ee0d87149549ba4",
+      "contract": "CCFGRFCNFVGSVGMHKEZXPK2A4P5TMJJLUEONTXG3VLUKKJKIV3O6PTKE",
+      "source": "claim_topics_and_issuers",
+      "name": "trusted_issuer_added",
+      "category": "proofs",
+      "summary": "Trusted claim issuer CBBX…6UM6.",
+      "parties": [
+        "CBBX676EFDDR3JR34EELT47XBOXRDROVCCGPGK4BVCMWCVY27AZD6UM6"
+      ],
+      "topics": [
+        "CBBX676EFDDR3JR34EELT47XBOXRDROVCCGPGK4BVCMWCVY27AZD6UM6"
+      ],
+      "data": {
+        "claim_topics": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "0027397875554127872-0000000000",
+      "ledger": 6379065,
+      "closedAt": "2026-12-22T05:56:22Z",
+      "txHash": "fd17d1970ca98f0e8a8bebd6439bbe01d00a23c2910a98a046a8d19c3c72525c",
+      "contract": "CBBX676EFDDR3JR34EELT47XBOXRDROVCCGPGK4BVCMWCVY27AZD6UM6",
+      "source": "claim_issuer",
+      "name": "key_allowed",
+      "category": "proofs",
+      "summary": "Allowed a signing key for topic 1.",
+      "parties": [
+        "CCFGRFCNFVGSVGMHKEZXPK2A4P5TMJJLUEONTXG3VLUKKJKIV3O6PTKE"
+      ],
+      "topics": [
+        "c71c84d9e85f47dde093a48065efd30c67c2317ded3c26d3746eb039d8078546"
+      ],
+      "data": {
+        "claim_topic": 1,
+        "registry": "CCFGRFCNFVGSVGMHKEZXPK2A4P5TMJJLUEONTXG3VLUKKJKIV3O6PTKE",
+        "scheme": 101
+      }
+    },
+    {
+      "id": "0027397879849066496-0000000000",
+      "ledger": 6379066,
+      "closedAt": "2026-12-22T05:56:27Z",
+      "txHash": "c943cda1289dff923106e85c495d9ffdee31afc3cd5d3bcf2c5254434beb0ffb",
+      "contract": "CCNBUBMSO4XJ5VI6LUCUIPXD2QMIGU4PO4H5KILLANKOC7ZHFTOHKVJY",
+      "source": "identity_registry",
+      "name": "role_granted",
+      "category": "roles",
+      "summary": "Granted role \"manager\" to GDWJ…EIUQ on the identity registry.",
+      "parties": [
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "topics": [
+        "manager",
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "data": {
+        "caller": "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      }
+    },
+    {
+      "id": "0027397884144037888-0000000000",
+      "ledger": 6379067,
+      "closedAt": "2026-12-22T05:56:32Z",
+      "txHash": "efebfefc80aed148bc3e05c3f9b3b15abfb6fb5e71ab2b16bae1ad6fdd616d75",
+      "contract": "CCYMUJY57YYASTAR3QKWL6CMABJPOGIJZKTK6UYH5WMLNSPHGLFYMDIF",
+      "source": "identity_verifier",
+      "name": "role_granted",
+      "category": "roles",
+      "summary": "Granted role \"manager\" to GDWJ…EIUQ on the identity verifier.",
+      "parties": [
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "topics": [
+        "manager",
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "data": {
+        "caller": "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      }
+    },
+    {
+      "id": "0027397884144037888-0000000001",
+      "ledger": 6379067,
+      "closedAt": "2026-12-22T05:56:32Z",
+      "txHash": "efebfefc80aed148bc3e05c3f9b3b15abfb6fb5e71ab2b16bae1ad6fdd616d75",
+      "contract": "CCYMUJY57YYASTAR3QKWL6CMABJPOGIJZKTK6UYH5WMLNSPHGLFYMDIF",
+      "source": "identity_verifier",
+      "name": "identity_registry_storage_set",
+      "category": "setup",
+      "summary": "Set the identity registry to CCNB…KVJY.",
+      "parties": [
+        "CCNBUBMSO4XJ5VI6LUCUIPXD2QMIGU4PO4H5KILLANKOC7ZHFTOHKVJY"
+      ],
+      "topics": [
+        "CCNBUBMSO4XJ5VI6LUCUIPXD2QMIGU4PO4H5KILLANKOC7ZHFTOHKVJY"
+      ],
+      "data": {}
+    },
+    {
+      "id": "0027397884144037888-0000000002",
+      "ledger": 6379067,
+      "closedAt": "2026-12-22T05:56:32Z",
+      "txHash": "efebfefc80aed148bc3e05c3f9b3b15abfb6fb5e71ab2b16bae1ad6fdd616d75",
+      "contract": "CCYMUJY57YYASTAR3QKWL6CMABJPOGIJZKTK6UYH5WMLNSPHGLFYMDIF",
+      "source": "identity_verifier",
+      "name": "claim_topics_and_issuers_set",
+      "category": "setup",
+      "summary": "Set the claim topics contract to CCFG…PTKE.",
+      "parties": [
+        "CCFGRFCNFVGSVGMHKEZXPK2A4P5TMJJLUEONTXG3VLUKKJKIV3O6PTKE"
+      ],
+      "topics": [
+        "CCFGRFCNFVGSVGMHKEZXPK2A4P5TMJJLUEONTXG3VLUKKJKIV3O6PTKE"
+      ],
+      "data": {}
+    },
+    {
+      "id": "0027397888439037952-0000000000",
+      "ledger": 6379068,
+      "closedAt": "2026-12-22T05:56:37Z",
+      "txHash": "dad25de2b19be85a4d26f495c612bc99998fd1e97b0ead38a9dc5561ee37ff1f",
+      "contract": "CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU",
+      "source": "compliance",
+      "name": "role_granted",
+      "category": "roles",
+      "summary": "Granted role \"manager\" to GDWJ…EIUQ on the compliance.",
+      "parties": [
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "topics": [
+        "manager",
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "data": {
+        "caller": "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      }
+    },
+    {
+      "id": "0027397892734046208-0000000000",
+      "ledger": 6379069,
+      "closedAt": "2026-12-22T05:56:42Z",
+      "txHash": "e6b009a46d44c51c06f6df3e2a78fa29fc3b5769058e5656e6e099f76f8c6254",
+      "contract": "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S",
+      "source": "token",
+      "name": "role_granted",
+      "category": "roles",
+      "summary": "Granted role \"manager\" to GDWJ…EIUQ on the token.",
+      "parties": [
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "topics": [
+        "manager",
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "data": {
+        "caller": "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      }
+    },
+    {
+      "id": "0027397892734046208-0000000001",
+      "ledger": 6379069,
+      "closedAt": "2026-12-22T05:56:42Z",
+      "txHash": "e6b009a46d44c51c06f6df3e2a78fa29fc3b5769058e5656e6e099f76f8c6254",
+      "contract": "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S",
+      "source": "token",
+      "name": "compliance_set",
+      "category": "setup",
+      "summary": "Set the compliance contract to CAEC…XBMU.",
+      "parties": [
+        "CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU"
+      ],
+      "topics": [
+        "CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU"
+      ],
+      "data": {}
+    },
+    {
+      "id": "0027397892734046208-0000000002",
+      "ledger": 6379069,
+      "closedAt": "2026-12-22T05:56:42Z",
+      "txHash": "e6b009a46d44c51c06f6df3e2a78fa29fc3b5769058e5656e6e099f76f8c6254",
+      "contract": "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S",
+      "source": "token",
+      "name": "identity_verifier_set",
+      "category": "setup",
+      "summary": "Set the identity verifier to CCYM…MDIF.",
+      "parties": [
+        "CCYMUJY57YYASTAR3QKWL6CMABJPOGIJZKTK6UYH5WMLNSPHGLFYMDIF"
+      ],
+      "topics": [
+        "CCYMUJY57YYASTAR3QKWL6CMABJPOGIJZKTK6UYH5WMLNSPHGLFYMDIF"
+      ],
+      "data": {}
+    },
+    {
+      "id": "0027397897028956160-0000000000",
+      "ledger": 6379070,
+      "closedAt": "2026-12-22T05:56:47Z",
+      "txHash": "7b2d21800d1fd10a119c4dd6dbe4a91dfc4e4aea596fc2afa2b949eb0ec6eae5",
+      "contract": "CCNBUBMSO4XJ5VI6LUCUIPXD2QMIGU4PO4H5KILLANKOC7ZHFTOHKVJY",
+      "source": "identity_registry",
+      "name": "token_bound",
+      "category": "setup",
+      "summary": "Bound the token to the identity registry.",
+      "parties": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "topics": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "data": {}
+    },
+    {
+      "id": "0027397901323927552-0000000000",
+      "ledger": 6379071,
+      "closedAt": "2026-12-22T05:56:52Z",
+      "txHash": "98d0d6a1e9c41c0da7f2f498c84676438ed2ade81f874ebc39e687b657898cc3",
+      "contract": "CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU",
+      "source": "compliance",
+      "name": "token_bound",
+      "category": "setup",
+      "summary": "Bound the token to the compliance.",
+      "parties": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "topics": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "data": {}
+    },
+    {
+      "id": "0027397905618870272-0000000000",
+      "ledger": 6379072,
+      "closedAt": "2026-12-22T05:56:57Z",
+      "txHash": "4c9c38d07b0ea3c085b4fc4a03c0ce24e639d4dc5e3c78d9865c3b16eee4e161",
+      "contract": "CBONERKN7KMEATKCM5FQPYMWFV7AMXW7W6FONY2SYMJAVEQ43KZYPCJR",
+      "source": "country_allow",
+      "name": "role_granted",
+      "category": "roles",
+      "summary": "Granted role \"manager\" to GDWJ…EIUQ on the country allow.",
+      "parties": [
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "topics": [
+        "manager",
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "data": {
+        "caller": "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      }
+    },
+    {
+      "id": "0027397918503759872-0000000000",
+      "ledger": 6379075,
+      "closedAt": "2026-12-22T05:57:12Z",
+      "txHash": "215249aaee10f35b8027b3e0fc4b285307149466864a477bc850d099e37f6787",
+      "contract": "CBONERKN7KMEATKCM5FQPYMWFV7AMXW7W6FONY2SYMJAVEQ43KZYPCJR",
+      "source": "country_allow",
+      "name": "country_allowed",
+      "category": "rules",
+      "summary": "Country allow list: allowed country 840.",
+      "parties": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "topics": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "data": {
+        "country": 840
+      }
+    },
+    {
+      "id": "0027397922798747648-0000000000",
+      "ledger": 6379076,
+      "closedAt": "2026-12-22T05:57:17Z",
+      "txHash": "630eb8eb8e4fb0b95cda4205f2794c1e52fd53f725f0e3d2dd68c31eff0006dc",
+      "contract": "CBONERKN7KMEATKCM5FQPYMWFV7AMXW7W6FONY2SYMJAVEQ43KZYPCJR",
+      "source": "country_allow",
+      "name": "country_allowed",
+      "category": "rules",
+      "summary": "Country allow list: allowed country 276.",
+      "parties": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "topics": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "data": {
+        "country": 276
+      }
+    },
+    {
+      "id": "0027397927093702656-0000000000",
+      "ledger": 6379077,
+      "closedAt": "2026-12-22T05:57:22Z",
+      "txHash": "b10c0e0d8ea0e52647044e6d08f27a1fa3d4216b832396d8f0f977fcf1390206",
+      "contract": "CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU",
+      "source": "compliance",
+      "name": "module_added",
+      "category": "rules",
+      "summary": "Turned on a rule module for transfers: CBON…PCJR.",
+      "parties": [
+        "CBONERKN7KMEATKCM5FQPYMWFV7AMXW7W6FONY2SYMJAVEQ43KZYPCJR"
+      ],
+      "topics": [
+        [
+          "Transferred"
+        ]
+      ],
+      "data": {
+        "module": "CBONERKN7KMEATKCM5FQPYMWFV7AMXW7W6FONY2SYMJAVEQ43KZYPCJR"
+      }
+    },
+    {
+      "id": "0027397931388710912-0000000000",
+      "ledger": 6379078,
+      "closedAt": "2026-12-22T05:57:27Z",
+      "txHash": "b5507cee6a3816ca7fc13ac20b2386899fab0cbac9b81408401b062d74c4516b",
+      "contract": "CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU",
+      "source": "compliance",
+      "name": "module_added",
+      "category": "rules",
+      "summary": "Turned on a rule module for mints: CBON…PCJR.",
+      "parties": [
+        "CBONERKN7KMEATKCM5FQPYMWFV7AMXW7W6FONY2SYMJAVEQ43KZYPCJR"
+      ],
+      "topics": [
+        [
+          "Created"
+        ]
+      ],
+      "data": {
+        "module": "CBONERKN7KMEATKCM5FQPYMWFV7AMXW7W6FONY2SYMJAVEQ43KZYPCJR"
+      }
+    },
+    {
+      "id": "0027397935683661824-0000000000",
+      "ledger": 6379079,
+      "closedAt": "2026-12-22T05:57:32Z",
+      "txHash": "0c144df5c878b66fa6fb2b66024c45ed5b22c9dcbb7d6df826359116a6e4e6ef",
+      "contract": "CBTXVXFE2YJU5USDTJPZMQ5CYXG2RF4VSX7HHKY5Q7HAPZ25SXPG6NX5",
+      "source": "country_restrict",
+      "name": "role_granted",
+      "category": "roles",
+      "summary": "Granted role \"manager\" to GDWJ…EIUQ on the country restrict.",
+      "parties": [
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "topics": [
+        "manager",
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "data": {
+        "caller": "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      }
+    },
+    {
+      "id": "0027397948568555520-0000000000",
+      "ledger": 6379082,
+      "closedAt": "2026-12-22T05:57:47Z",
+      "txHash": "1094ae81115a3ae0bb5a1af223152f20335a32907a70090c04c8b17f48ad3f85",
+      "contract": "CBTXVXFE2YJU5USDTJPZMQ5CYXG2RF4VSX7HHKY5Q7HAPZ25SXPG6NX5",
+      "source": "country_restrict",
+      "name": "country_restricted",
+      "category": "rules",
+      "summary": "Country restrictions: restricted country 408.",
+      "parties": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "topics": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "data": {
+        "country": 408
+      }
+    },
+    {
+      "id": "0027397952863612928-0000000000",
+      "ledger": 6379083,
+      "closedAt": "2026-12-22T05:57:52Z",
+      "txHash": "37ea480d5587d8ac0d02beb58a65f43f0edb759483ab8a7b168e930c6c8c488b",
+      "contract": "CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU",
+      "source": "compliance",
+      "name": "module_added",
+      "category": "rules",
+      "summary": "Turned on a rule module for transfers: CBTX…6NX5.",
+      "parties": [
+        "CBTXVXFE2YJU5USDTJPZMQ5CYXG2RF4VSX7HHKY5Q7HAPZ25SXPG6NX5"
+      ],
+      "topics": [
+        [
+          "Transferred"
+        ]
+      ],
+      "data": {
+        "module": "CBTXVXFE2YJU5USDTJPZMQ5CYXG2RF4VSX7HHKY5Q7HAPZ25SXPG6NX5"
+      }
+    },
+    {
+      "id": "0027397957158498304-0000000000",
+      "ledger": 6379084,
+      "closedAt": "2026-12-22T05:57:57Z",
+      "txHash": "2aef72a76ccb512271238cdd3e35d70c6e00ad27d1b5ba57c182d16c176e7919",
+      "contract": "CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU",
+      "source": "compliance",
+      "name": "module_added",
+      "category": "rules",
+      "summary": "Turned on a rule module for mints: CBTX…6NX5.",
+      "parties": [
+        "CBTXVXFE2YJU5USDTJPZMQ5CYXG2RF4VSX7HHKY5Q7HAPZ25SXPG6NX5"
+      ],
+      "topics": [
+        [
+          "Created"
+        ]
+      ],
+      "data": {
+        "module": "CBTXVXFE2YJU5USDTJPZMQ5CYXG2RF4VSX7HHKY5Q7HAPZ25SXPG6NX5"
+      }
+    },
+    {
+      "id": "0027397961453465600-0000000000",
+      "ledger": 6379085,
+      "closedAt": "2026-12-22T05:58:02Z",
+      "txHash": "f63b0f7813dea5e8bc31cd8e071880700ae8e9b2030bbe0a98c1067c192bbd11",
+      "contract": "CDPGZ3U4USO2H5OZEZYMX5OUVRU4ZR4VQHKGUFRAWPYZTPFY3XPNI3KZ",
+      "source": "transfer_allow",
+      "name": "role_granted",
+      "category": "roles",
+      "summary": "Granted role \"manager\" to GDWJ…EIUQ on the transfer allow.",
+      "parties": [
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "topics": [
+        "manager",
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "data": {
+        "caller": "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      }
+    },
+    {
+      "id": "0027397970043404288-0000000000",
+      "ledger": 6379087,
+      "closedAt": "2026-12-22T05:58:12Z",
+      "txHash": "a5375e9f77fa8966cf0571dcf10d8913a072eb9aacf0f11b8454636a1af02122",
+      "contract": "CDPGZ3U4USO2H5OZEZYMX5OUVRU4ZR4VQHKGUFRAWPYZTPFY3XPNI3KZ",
+      "source": "transfer_allow",
+      "name": "user_allowed",
+      "category": "rules",
+      "summary": "Transfer allowlist: added GBAS…AAUB.",
+      "parties": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S",
+        "GBASIQDKMEUV5KJMEM4XAJEATJQ5XM3M6UE7NRJAXYSWTKLTGVLSAAUB"
+      ],
+      "topics": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "data": {
+        "user": "GBASIQDKMEUV5KJMEM4XAJEATJQ5XM3M6UE7NRJAXYSWTKLTGVLSAAUB"
+      }
+    },
+    {
+      "id": "0027397974338359296-0000000000",
+      "ledger": 6379088,
+      "closedAt": "2026-12-22T05:58:17Z",
+      "txHash": "976a7914813e7d0f51c6c2438a0f8097f8699712a443a0c50cf2cc097887077a",
+      "contract": "CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU",
+      "source": "compliance",
+      "name": "module_added",
+      "category": "rules",
+      "summary": "Turned on a rule module for transfers: CDPG…I3KZ.",
+      "parties": [
+        "CDPGZ3U4USO2H5OZEZYMX5OUVRU4ZR4VQHKGUFRAWPYZTPFY3XPNI3KZ"
+      ],
+      "topics": [
+        [
+          "Transferred"
+        ]
+      ],
+      "data": {
+        "module": "CDPGZ3U4USO2H5OZEZYMX5OUVRU4ZR4VQHKGUFRAWPYZTPFY3XPNI3KZ"
+      }
+    },
+    {
+      "id": "0027397978633334784-0000000000",
+      "ledger": 6379089,
+      "closedAt": "2026-12-22T05:58:22Z",
+      "txHash": "0a6c0ef248dfd0938a5e722fcdbf9aa6ad38d8fa06f1ae1605bb792aa2b72587",
+      "contract": "CBNRGMBGYJYESHRSI3QASO5K5NYMAGQWLV7IYBCUC7B2MWDXJGJSCD2I",
+      "source": "initial_lockup_period",
+      "name": "role_granted",
+      "category": "roles",
+      "summary": "Granted role \"manager\" to GDWJ…EIUQ on the initial lockup period.",
+      "parties": [
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "topics": [
+        "manager",
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "data": {
+        "caller": "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      }
+    },
+    {
+      "id": "0027397987223232512-0000000000",
+      "ledger": 6379091,
+      "closedAt": "2026-12-22T05:58:32Z",
+      "txHash": "b250a8777353139b636fa532cd8fc7049279d8d36be17159ce2e398e5b08e8ab",
+      "contract": "CBNRGMBGYJYESHRSI3QASO5K5NYMAGQWLV7IYBCUC7B2MWDXJGJSCD2I",
+      "source": "initial_lockup_period",
+      "name": "lockup_period_set",
+      "category": "rules",
+      "summary": "Lock-up period: set to 24 ledgers.",
+      "parties": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "topics": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "data": {
+        "period": 24
+      }
+    },
+    {
+      "id": "0027397991518228480-0000000000",
+      "ledger": 6379092,
+      "closedAt": "2026-12-22T05:58:37Z",
+      "txHash": "c8d7593de96a02c0c2032496aec80b7b9ba54dfa74bcb3787013bbd37ff9676a",
+      "contract": "CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU",
+      "source": "compliance",
+      "name": "module_added",
+      "category": "rules",
+      "summary": "Turned on a rule module for transfers: CBNR…CD2I.",
+      "parties": [
+        "CBNRGMBGYJYESHRSI3QASO5K5NYMAGQWLV7IYBCUC7B2MWDXJGJSCD2I"
+      ],
+      "topics": [
+        [
+          "Transferred"
+        ]
+      ],
+      "data": {
+        "module": "CBNRGMBGYJYESHRSI3QASO5K5NYMAGQWLV7IYBCUC7B2MWDXJGJSCD2I"
+      }
+    },
+    {
+      "id": "0027397995813208064-0000000000",
+      "ledger": 6379093,
+      "closedAt": "2026-12-22T05:58:42Z",
+      "txHash": "a2f257499bdfdbb69805c1060ec6b478aea9390750219ab3b5d4c6a2ba11f876",
+      "contract": "CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU",
+      "source": "compliance",
+      "name": "module_added",
+      "category": "rules",
+      "summary": "Turned on a rule module for mints: CBNR…CD2I.",
+      "parties": [
+        "CBNRGMBGYJYESHRSI3QASO5K5NYMAGQWLV7IYBCUC7B2MWDXJGJSCD2I"
+      ],
+      "topics": [
+        [
+          "Created"
+        ]
+      ],
+      "data": {
+        "module": "CBNRGMBGYJYESHRSI3QASO5K5NYMAGQWLV7IYBCUC7B2MWDXJGJSCD2I"
+      }
+    },
+    {
+      "id": "0027398000108138496-0000000000",
+      "ledger": 6379094,
+      "closedAt": "2026-12-22T05:58:47Z",
+      "txHash": "3b485695c5a0f2acb7e4e0e8edbaee6a5f5df6c9c39dabe3137376556338e34c",
+      "contract": "CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU",
+      "source": "compliance",
+      "name": "module_added",
+      "category": "rules",
+      "summary": "Turned on a rule module for burns: CBNR…CD2I.",
+      "parties": [
+        "CBNRGMBGYJYESHRSI3QASO5K5NYMAGQWLV7IYBCUC7B2MWDXJGJSCD2I"
+      ],
+      "topics": [
+        [
+          "Destroyed"
+        ]
+      ],
+      "data": {
+        "module": "CBNRGMBGYJYESHRSI3QASO5K5NYMAGQWLV7IYBCUC7B2MWDXJGJSCD2I"
+      }
+    },
+    {
+      "id": "0027398004403146752-0000000000",
+      "ledger": 6379095,
+      "closedAt": "2026-12-22T05:58:52Z",
+      "txHash": "c8b9aad74597deb6ecd99a1f04847e7f03bc106582be1b06b067d9b3a1c1201d",
+      "contract": "CAETREKXV6WFMFMH35EFZ4KRMM7RR5ZX72ZRPK6GZUWFGEYKYK64IYAD",
+      "source": "max_balance",
+      "name": "role_granted",
+      "category": "roles",
+      "summary": "Granted role \"manager\" to GDWJ…EIUQ on the max balance.",
+      "parties": [
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "topics": [
+        "manager",
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "data": {
+        "caller": "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      }
+    },
+    {
+      "id": "0027398017288011776-0000000000",
+      "ledger": 6379098,
+      "closedAt": "2026-12-22T05:59:07Z",
+      "txHash": "545ba2d2738012168ce05f8b8fb580ce07f71ea375432c01a44f403068e84852",
+      "contract": "CAETREKXV6WFMFMH35EFZ4KRMM7RR5ZX72ZRPK6GZUWFGEYKYK64IYAD",
+      "source": "max_balance",
+      "name": "max_balance_set",
+      "category": "rules",
+      "summary": "Maximum balance: set to 50,000.",
+      "parties": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "topics": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "data": {
+        "max": "500000000000"
+      }
+    },
+    {
+      "id": "0027398021583020032-0000000000",
+      "ledger": 6379099,
+      "closedAt": "2026-12-22T05:59:12Z",
+      "txHash": "b4d7176b3c6c82e60275689599e52b6f71ccc2928b4aedcb0ad51814b39e08ff",
+      "contract": "CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU",
+      "source": "compliance",
+      "name": "module_added",
+      "category": "rules",
+      "summary": "Turned on a rule module for transfers: CAET…IYAD.",
+      "parties": [
+        "CAETREKXV6WFMFMH35EFZ4KRMM7RR5ZX72ZRPK6GZUWFGEYKYK64IYAD"
+      ],
+      "topics": [
+        [
+          "Transferred"
+        ]
+      ],
+      "data": {
+        "module": "CAETREKXV6WFMFMH35EFZ4KRMM7RR5ZX72ZRPK6GZUWFGEYKYK64IYAD"
+      }
+    },
+    {
+      "id": "0027398025877954560-0000000000",
+      "ledger": 6379100,
+      "closedAt": "2026-12-22T05:59:17Z",
+      "txHash": "e80ef3364333842f7f5fddf7c6509d2aa440990c7dfe05a133b487e25db9c2a8",
+      "contract": "CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU",
+      "source": "compliance",
+      "name": "module_added",
+      "category": "rules",
+      "summary": "Turned on a rule module for mints: CAET…IYAD.",
+      "parties": [
+        "CAETREKXV6WFMFMH35EFZ4KRMM7RR5ZX72ZRPK6GZUWFGEYKYK64IYAD"
+      ],
+      "topics": [
+        [
+          "Created"
+        ]
+      ],
+      "data": {
+        "module": "CAETREKXV6WFMFMH35EFZ4KRMM7RR5ZX72ZRPK6GZUWFGEYKYK64IYAD"
+      }
+    },
+    {
+      "id": "0027398030172958720-0000000000",
+      "ledger": 6379101,
+      "closedAt": "2026-12-22T05:59:22Z",
+      "txHash": "886bb6a114cdf59de42fff51a9d52ffe017dad8e27a763ea2f80aad56e63dabc",
+      "contract": "CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU",
+      "source": "compliance",
+      "name": "module_added",
+      "category": "rules",
+      "summary": "Turned on a rule module for burns: CAET…IYAD.",
+      "parties": [
+        "CAETREKXV6WFMFMH35EFZ4KRMM7RR5ZX72ZRPK6GZUWFGEYKYK64IYAD"
+      ],
+      "topics": [
+        [
+          "Destroyed"
+        ]
+      ],
+      "data": {
+        "module": "CAETREKXV6WFMFMH35EFZ4KRMM7RR5ZX72ZRPK6GZUWFGEYKYK64IYAD"
+      }
+    },
+    {
+      "id": "0027398034467880960-0000000000",
+      "ledger": 6379102,
+      "closedAt": "2026-12-22T05:59:27Z",
+      "txHash": "19a1842d674ee0659f301016db14a5c1618ef75fb7e43d63a44d7ae7339515ac",
+      "contract": "CDZJ6QO3ZJRJZ44TMKUIN5DBGFMPZADF4NLZ5HAXJMDVF53JGSVDMIHY",
+      "source": "supply_limit",
+      "name": "role_granted",
+      "category": "roles",
+      "summary": "Granted role \"manager\" to GDWJ…EIUQ on the supply limit.",
+      "parties": [
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "topics": [
+        "manager",
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "data": {
+        "caller": "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      }
+    },
+    {
+      "id": "0027398043057823744-0000000000",
+      "ledger": 6379104,
+      "closedAt": "2026-12-22T05:59:37Z",
+      "txHash": "1c1c251ff0c4e45120f8b2eb6cbb5ba98d640af974b0f03726be7d878e2861db",
+      "contract": "CDZJ6QO3ZJRJZ44TMKUIN5DBGFMPZADF4NLZ5HAXJMDVF53JGSVDMIHY",
+      "source": "supply_limit",
+      "name": "supply_limit_set",
+      "category": "rules",
+      "summary": "Supply limit: set to 1,000,000.",
+      "parties": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "topics": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "data": {
+        "limit": "10000000000000"
+      }
+    },
+    {
+      "id": "0027398047352827904-0000000000",
+      "ledger": 6379105,
+      "closedAt": "2026-12-22T05:59:42Z",
+      "txHash": "8732b8c38e2065733f26fffabafce3d9f6eb5fd335ccaac1261fcb626f22699b",
+      "contract": "CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU",
+      "source": "compliance",
+      "name": "module_added",
+      "category": "rules",
+      "summary": "Turned on a rule module for mints: CDZJ…MIHY.",
+      "parties": [
+        "CDZJ6QO3ZJRJZ44TMKUIN5DBGFMPZADF4NLZ5HAXJMDVF53JGSVDMIHY"
+      ],
+      "topics": [
+        [
+          "Created"
+        ]
+      ],
+      "data": {
+        "module": "CDZJ6QO3ZJRJZ44TMKUIN5DBGFMPZADF4NLZ5HAXJMDVF53JGSVDMIHY"
+      }
+    },
+    {
+      "id": "0027398051647766528-0000000000",
+      "ledger": 6379106,
+      "closedAt": "2026-12-22T05:59:47Z",
+      "txHash": "c1e6d0449f9bfecbdb2f7b2b12f1d2047a3caaefd80c287fe98736bea5690943",
+      "contract": "CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU",
+      "source": "compliance",
+      "name": "module_added",
+      "category": "rules",
+      "summary": "Turned on a rule module for burns: CDZJ…MIHY.",
+      "parties": [
+        "CDZJ6QO3ZJRJZ44TMKUIN5DBGFMPZADF4NLZ5HAXJMDVF53JGSVDMIHY"
+      ],
+      "topics": [
+        [
+          "Destroyed"
+        ]
+      ],
+      "data": {
+        "module": "CDZJ6QO3ZJRJZ44TMKUIN5DBGFMPZADF4NLZ5HAXJMDVF53JGSVDMIHY"
+      }
+    },
+    {
+      "id": "0027398055942762496-0000000000",
+      "ledger": 6379107,
+      "closedAt": "2026-12-22T05:59:52Z",
+      "txHash": "ca3fdab2843a2a202d6a2fde719e8889dd1e4181706f0614cb42549cd986ef71",
+      "contract": "CDRGPEWKED6MI5X57JONWW5H6I63BGVSVXFYZMBP55CWZBRV6CKHFI7R",
+      "source": "time_transfers_limits",
+      "name": "role_granted",
+      "category": "roles",
+      "summary": "Granted role \"manager\" to GDWJ…EIUQ on the time transfers limits.",
+      "parties": [
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "topics": [
+        "manager",
+        "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      ],
+      "data": {
+        "caller": "GDWJRWC5JOCM7RP5EYKTM5VUZ35PUD5LHHYAUD4XOQWAC2BBQHIIEIUQ"
+      }
+    },
+    {
+      "id": "0027398068827717632-0000000000",
+      "ledger": 6379110,
+      "closedAt": "2026-12-22T06:00:07Z",
+      "txHash": "44aee35a651859380b5784eb74cec020e0a95bcdecf30c28fb7ab6f2cd0a04d1",
+      "contract": "CDRGPEWKED6MI5X57JONWW5H6I63BGVSVXFYZMBP55CWZBRV6CKHFI7R",
+      "source": "time_transfers_limits",
+      "name": "time_transfer_limit_set",
+      "category": "rules",
+      "summary": "Time-based transfer limit: 10,000 per 17280 ledgers.",
+      "parties": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "topics": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "data": {
+        "limit_duration": 17280,
+        "limit_value": "100000000000"
+      }
+    },
+    {
+      "id": "0027398073122639872-0000000000",
+      "ledger": 6379111,
+      "closedAt": "2026-12-22T06:00:12Z",
+      "txHash": "d263bb53524bdd1cccad7c31f238560d4dc3553b8a375bac0d04add9fd6c3108",
+      "contract": "CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU",
+      "source": "compliance",
+      "name": "module_added",
+      "category": "rules",
+      "summary": "Turned on a rule module for transfers: CDRG…FI7R.",
+      "parties": [
+        "CDRGPEWKED6MI5X57JONWW5H6I63BGVSVXFYZMBP55CWZBRV6CKHFI7R"
+      ],
+      "topics": [
+        [
+          "Transferred"
+        ]
+      ],
+      "data": {
+        "module": "CDRGPEWKED6MI5X57JONWW5H6I63BGVSVXFYZMBP55CWZBRV6CKHFI7R"
+      }
+    },
+    {
+      "id": "0027398090302525440-0000000000",
+      "ledger": 6379115,
+      "closedAt": "2026-12-22T06:00:32Z",
+      "txHash": "45cef98b8d10bc3fc3f055e50641f6b9c0092cab0a937fc4b31f9c87fa495cc9",
+      "contract": "CCNBUBMSO4XJ5VI6LUCUIPXD2QMIGU4PO4H5KILLANKOC7ZHFTOHKVJY",
+      "source": "identity_registry",
+      "name": "identity_stored",
+      "category": "identity",
+      "summary": "Registered wallet GBAS…AAUB with identity CAXA…GPON.",
+      "parties": [
+        "GBASIQDKMEUV5KJMEM4XAJEATJQ5XM3M6UE7NRJAXYSWTKLTGVLSAAUB",
+        "CAXA6LMUQLTHMQLL5EJU7PQPZVKCRQV4I6W5DCBLC7FZI3TCLWKOGPON"
+      ],
+      "topics": [
+        "GBASIQDKMEUV5KJMEM4XAJEATJQ5XM3M6UE7NRJAXYSWTKLTGVLSAAUB",
+        "CAXA6LMUQLTHMQLL5EJU7PQPZVKCRQV4I6W5DCBLC7FZI3TCLWKOGPON"
+      ],
+      "data": {}
+    },
+    {
+      "id": "0027398090302525440-0000000001",
+      "ledger": 6379115,
+      "closedAt": "2026-12-22T06:00:32Z",
+      "txHash": "45cef98b8d10bc3fc3f055e50641f6b9c0092cab0a937fc4b31f9c87fa495cc9",
+      "contract": "CCNBUBMSO4XJ5VI6LUCUIPXD2QMIGU4PO4H5KILLANKOC7ZHFTOHKVJY",
+      "source": "identity_registry",
+      "name": "country_data_added",
+      "category": "identity",
+      "summary": "Added country 840 for GBAS…AAUB.",
+      "parties": [
+        "GBASIQDKMEUV5KJMEM4XAJEATJQ5XM3M6UE7NRJAXYSWTKLTGVLSAAUB"
+      ],
+      "topics": [
+        "GBASIQDKMEUV5KJMEM4XAJEATJQ5XM3M6UE7NRJAXYSWTKLTGVLSAAUB"
+      ],
+      "data": {
+        "country_data": {
+          "country": [
+            "Individual",
+            [
+              "Residence",
+              840
+            ]
+          ],
+          "metadata": null
+        }
+      }
+    },
+    {
+      "id": "0027398103187447808-0000000000",
+      "ledger": 6379118,
+      "closedAt": "2026-12-22T06:00:47Z",
+      "txHash": "46ed3dbefcb599a49b8e0b99000289c51dbf381ba6f065fbaa93766cf0635ce3",
+      "contract": "CCNBUBMSO4XJ5VI6LUCUIPXD2QMIGU4PO4H5KILLANKOC7ZHFTOHKVJY",
+      "source": "identity_registry",
+      "name": "identity_stored",
+      "category": "identity",
+      "summary": "Registered wallet GCZI…AN4I with identity CBNE…AY43.",
+      "parties": [
+        "GCZIQ3BA2QUPWDDGOP3M5BSZGP57LJU5NIHVRAXVESJBNK5IK2WWAN4I",
+        "CBNEYODTON3UXHHCRNEVPDNTGKTEN7375SOGIGOTBRFNFE6OJ7I3AY43"
+      ],
+      "topics": [
+        "GCZIQ3BA2QUPWDDGOP3M5BSZGP57LJU5NIHVRAXVESJBNK5IK2WWAN4I",
+        "CBNEYODTON3UXHHCRNEVPDNTGKTEN7375SOGIGOTBRFNFE6OJ7I3AY43"
+      ],
+      "data": {}
+    },
+    {
+      "id": "0027398103187447808-0000000001",
+      "ledger": 6379118,
+      "closedAt": "2026-12-22T06:00:47Z",
+      "txHash": "46ed3dbefcb599a49b8e0b99000289c51dbf381ba6f065fbaa93766cf0635ce3",
+      "contract": "CCNBUBMSO4XJ5VI6LUCUIPXD2QMIGU4PO4H5KILLANKOC7ZHFTOHKVJY",
+      "source": "identity_registry",
+      "name": "country_data_added",
+      "category": "identity",
+      "summary": "Added country 276 for GCZI…AN4I.",
+      "parties": [
+        "GCZIQ3BA2QUPWDDGOP3M5BSZGP57LJU5NIHVRAXVESJBNK5IK2WWAN4I"
+      ],
+      "topics": [
+        "GCZIQ3BA2QUPWDDGOP3M5BSZGP57LJU5NIHVRAXVESJBNK5IK2WWAN4I"
+      ],
+      "data": {
+        "country_data": {
+          "country": [
+            "Individual",
+            [
+              "Residence",
+              276
+            ]
+          ],
+          "metadata": null
+        }
+      }
+    },
+    {
+      "id": "0027398116072374272-0000000000",
+      "ledger": 6379121,
+      "closedAt": "2026-12-22T06:01:02Z",
+      "txHash": "8decbfecf853262aa71c65ff809ccb69b5e987f080c2d00043987a86382b52b0",
+      "contract": "CCNBUBMSO4XJ5VI6LUCUIPXD2QMIGU4PO4H5KILLANKOC7ZHFTOHKVJY",
+      "source": "identity_registry",
+      "name": "identity_stored",
+      "category": "identity",
+      "summary": "Registered wallet GATN…C2QI with identity CBAO…452C.",
+      "parties": [
+        "GATNMJVRTIUGON5QZEEMCNQKLVB72WAHMA3ESXDRRYGNE2VHRAOPC2QI",
+        "CBAOMJYM2TOLIYDHGUEEBEHKEGQFGR4JRXLZ3WAVVFJQTVRX5NNA452C"
+      ],
+      "topics": [
+        "GATNMJVRTIUGON5QZEEMCNQKLVB72WAHMA3ESXDRRYGNE2VHRAOPC2QI",
+        "CBAOMJYM2TOLIYDHGUEEBEHKEGQFGR4JRXLZ3WAVVFJQTVRX5NNA452C"
+      ],
+      "data": {}
+    },
+    {
+      "id": "0027398116072374272-0000000001",
+      "ledger": 6379121,
+      "closedAt": "2026-12-22T06:01:02Z",
+      "txHash": "8decbfecf853262aa71c65ff809ccb69b5e987f080c2d00043987a86382b52b0",
+      "contract": "CCNBUBMSO4XJ5VI6LUCUIPXD2QMIGU4PO4H5KILLANKOC7ZHFTOHKVJY",
+      "source": "identity_registry",
+      "name": "country_data_added",
+      "category": "identity",
+      "summary": "Added country 76 for GATN…C2QI.",
+      "parties": [
+        "GATNMJVRTIUGON5QZEEMCNQKLVB72WAHMA3ESXDRRYGNE2VHRAOPC2QI"
+      ],
+      "topics": [
+        "GATNMJVRTIUGON5QZEEMCNQKLVB72WAHMA3ESXDRRYGNE2VHRAOPC2QI"
+      ],
+      "data": {
+        "country_data": {
+          "country": [
+            "Individual",
+            [
+              "Residence",
+              76
+            ]
+          ],
+          "metadata": null
+        }
+      }
+    },
+    {
+      "id": "0027398120367267840-0000000000",
+      "ledger": 6379122,
+      "closedAt": "2026-12-22T06:01:07Z",
+      "txHash": "f5b6675e57460de9ba7adfdc918d148f2e6d6618411a930e63581e7da7a2b3f4",
+      "contract": "CDZJ6QO3ZJRJZ44TMKUIN5DBGFMPZADF4NLZ5HAXJMDVF53JGSVDMIHY",
+      "source": "supply_limit",
+      "name": "supply_count_updated",
+      "category": "rules",
+      "summary": "Supply limit: supply count updated.",
+      "parties": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "topics": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "data": {
+        "supply": "10000000000"
+      }
+    },
+    {
+      "id": "0027398120367267840-0000000001",
+      "ledger": 6379122,
+      "closedAt": "2026-12-22T06:01:07Z",
+      "txHash": "f5b6675e57460de9ba7adfdc918d148f2e6d6618411a930e63581e7da7a2b3f4",
+      "contract": "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S",
+      "source": "token",
+      "name": "mint",
+      "category": "tokens",
+      "summary": "Minted 1,000 to GBAS…AAUB.",
+      "parties": [
+        "GBASIQDKMEUV5KJMEM4XAJEATJQ5XM3M6UE7NRJAXYSWTKLTGVLSAAUB"
+      ],
+      "topics": [
+        "GBASIQDKMEUV5KJMEM4XAJEATJQ5XM3M6UE7NRJAXYSWTKLTGVLSAAUB"
+      ],
+      "data": {
+        "amount": "10000000000"
+      }
+    },
+    {
+      "id": "0027398124662251520-0000000000",
+      "ledger": 6379123,
+      "closedAt": "2026-12-22T06:01:12Z",
+      "txHash": "1654f27d9447654272bb6fae42fa113b0f4773b5e5751de0965a4b657d0dc97d",
+      "contract": "CDZJ6QO3ZJRJZ44TMKUIN5DBGFMPZADF4NLZ5HAXJMDVF53JGSVDMIHY",
+      "source": "supply_limit",
+      "name": "supply_count_updated",
+      "category": "rules",
+      "summary": "Supply limit: supply count updated.",
+      "parties": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "topics": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "data": {
+        "supply": "15000000000"
+      }
+    },
+    {
+      "id": "0027398124662251520-0000000001",
+      "ledger": 6379123,
+      "closedAt": "2026-12-22T06:01:12Z",
+      "txHash": "1654f27d9447654272bb6fae42fa113b0f4773b5e5751de0965a4b657d0dc97d",
+      "contract": "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S",
+      "source": "token",
+      "name": "mint",
+      "category": "tokens",
+      "summary": "Minted 500 to GCZI…AN4I.",
+      "parties": [
+        "GCZIQ3BA2QUPWDDGOP3M5BSZGP57LJU5NIHVRAXVESJBNK5IK2WWAN4I"
+      ],
+      "topics": [
+        "GCZIQ3BA2QUPWDDGOP3M5BSZGP57LJU5NIHVRAXVESJBNK5IK2WWAN4I"
+      ],
+      "data": {
+        "amount": "5000000000"
+      }
+    },
+    {
+      "id": "0027398236331397120-0000000000",
+      "ledger": 6379149,
+      "closedAt": "2026-12-22T06:03:22Z",
+      "txHash": "66cc33e07485edea0acded732c1e55feae2806e089cad73457719899e72c4209",
+      "contract": "CBONERKN7KMEATKCM5FQPYMWFV7AMXW7W6FONY2SYMJAVEQ43KZYPCJR",
+      "source": "country_allow",
+      "name": "country_allowed",
+      "category": "rules",
+      "summary": "Country allow list: allowed country 76.",
+      "parties": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "topics": [
+        "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S"
+      ],
+      "data": {
+        "country": 76
+      }
+    },
+    {
+      "id": "0027398240626360320-0000000000",
+      "ledger": 6379150,
+      "closedAt": "2026-12-22T06:03:27Z",
+      "txHash": "d448c5a6bcda4df73fc7d094c62d1ddb692330bc95c181c49d0774bf567f5d78",
+      "contract": "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S",
+      "source": "token",
+      "name": "transfer",
+      "category": "tokens",
+      "summary": "Transferred 100 from GBAS…AAUB to GATN…C2QI.",
+      "parties": [
+        "GBASIQDKMEUV5KJMEM4XAJEATJQ5XM3M6UE7NRJAXYSWTKLTGVLSAAUB",
+        "GATNMJVRTIUGON5QZEEMCNQKLVB72WAHMA3ESXDRRYGNE2VHRAOPC2QI"
+      ],
+      "topics": [
+        "GBASIQDKMEUV5KJMEM4XAJEATJQ5XM3M6UE7NRJAXYSWTKLTGVLSAAUB",
+        "GATNMJVRTIUGON5QZEEMCNQKLVB72WAHMA3ESXDRRYGNE2VHRAOPC2QI"
+      ],
+      "data": "1000000000"
+    },
+    {
+      "id": "0027398244921344000-0000000000",
+      "ledger": 6379151,
+      "closedAt": "2026-12-22T06:03:32Z",
+      "txHash": "990b5824941d44cc7cb050f71584d16c87297fc3d44b699e59f9cade49df3117",
+      "contract": "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S",
+      "source": "token",
+      "name": "tokens_frozen",
+      "category": "freeze",
+      "summary": "Froze 20 of GATN…C2QI.",
+      "parties": [
+        "GATNMJVRTIUGON5QZEEMCNQKLVB72WAHMA3ESXDRRYGNE2VHRAOPC2QI"
+      ],
+      "topics": [
+        "GATNMJVRTIUGON5QZEEMCNQKLVB72WAHMA3ESXDRRYGNE2VHRAOPC2QI"
+      ],
+      "data": {
+        "amount": "200000000"
+      }
+    },
+    {
+      "id": "0027398249216278528-0000000000",
+      "ledger": 6379152,
+      "closedAt": "2026-12-22T06:03:37Z",
+      "txHash": "2af28da87aa3a9be46a3e864d5b48fb016d75193b60dc00ef78cee591f6c6626",
+      "contract": "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S",
+      "source": "token",
+      "name": "address_frozen",
+      "category": "freeze",
+      "summary": "Froze wallet GCZI…AN4I.",
+      "parties": [
+        "GCZIQ3BA2QUPWDDGOP3M5BSZGP57LJU5NIHVRAXVESJBNK5IK2WWAN4I"
+      ],
+      "topics": [
+        "GCZIQ3BA2QUPWDDGOP3M5BSZGP57LJU5NIHVRAXVESJBNK5IK2WWAN4I",
+        true
+      ],
+      "data": {}
+    },
+    {
+      "id": "0027398253511290880-0000000000",
+      "ledger": 6379153,
+      "closedAt": "2026-12-22T06:03:42Z",
+      "txHash": "92b7253d5fbd0ad4b464425ef3343cd308521d3536af32cb647cbf5869d78d4a",
+      "contract": "CCNBUBMSO4XJ5VI6LUCUIPXD2QMIGU4PO4H5KILLANKOC7ZHFTOHKVJY",
+      "source": "identity_registry",
+      "name": "identity_recovered",
+      "category": "recovery",
+      "summary": "Moved the identity of GCZI…AN4I to GCIM…FPUU.",
+      "parties": [
+        "GCZIQ3BA2QUPWDDGOP3M5BSZGP57LJU5NIHVRAXVESJBNK5IK2WWAN4I",
+        "GCIMKMBMZ6NRQZNS7QOBU5RB3VAPNFNAR2WDIXCDOHWZSYEU3KEYFPUU"
+      ],
+      "topics": [
+        "GCZIQ3BA2QUPWDDGOP3M5BSZGP57LJU5NIHVRAXVESJBNK5IK2WWAN4I",
+        "GCIMKMBMZ6NRQZNS7QOBU5RB3VAPNFNAR2WDIXCDOHWZSYEU3KEYFPUU"
+      ],
+      "data": {}
+    },
+    {
+      "id": "0027398257806258176-0000000000",
+      "ledger": 6379154,
+      "closedAt": "2026-12-22T06:03:47Z",
+      "txHash": "44ec888711a5bb9df38fe61f199eb8aacb97402deee5965bfd14467858e313d6",
+      "contract": "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S",
+      "source": "token",
+      "name": "address_frozen",
+      "category": "freeze",
+      "summary": "Froze wallet GCIM…FPUU.",
+      "parties": [
+        "GCIMKMBMZ6NRQZNS7QOBU5RB3VAPNFNAR2WDIXCDOHWZSYEU3KEYFPUU"
+      ],
+      "topics": [
+        "GCIMKMBMZ6NRQZNS7QOBU5RB3VAPNFNAR2WDIXCDOHWZSYEU3KEYFPUU",
+        true
+      ],
+      "data": {}
+    },
+    {
+      "id": "0027398257806258176-0000000001",
+      "ledger": 6379154,
+      "closedAt": "2026-12-22T06:03:47Z",
+      "txHash": "44ec888711a5bb9df38fe61f199eb8aacb97402deee5965bfd14467858e313d6",
+      "contract": "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S",
+      "source": "token",
+      "name": "transfer",
+      "category": "tokens",
+      "summary": "Transferred 500 from GCZI…AN4I to GCIM…FPUU.",
+      "parties": [
+        "GCZIQ3BA2QUPWDDGOP3M5BSZGP57LJU5NIHVRAXVESJBNK5IK2WWAN4I",
+        "GCIMKMBMZ6NRQZNS7QOBU5RB3VAPNFNAR2WDIXCDOHWZSYEU3KEYFPUU"
+      ],
+      "topics": [
+        "GCZIQ3BA2QUPWDDGOP3M5BSZGP57LJU5NIHVRAXVESJBNK5IK2WWAN4I",
+        "GCIMKMBMZ6NRQZNS7QOBU5RB3VAPNFNAR2WDIXCDOHWZSYEU3KEYFPUU"
+      ],
+      "data": "5000000000"
+    },
+    {
+      "id": "0027398257806258176-0000000002",
+      "ledger": 6379154,
+      "closedAt": "2026-12-22T06:03:47Z",
+      "txHash": "44ec888711a5bb9df38fe61f199eb8aacb97402deee5965bfd14467858e313d6",
+      "contract": "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S",
+      "source": "token",
+      "name": "recovery_success",
+      "category": "recovery",
+      "summary": "Recovered the balance of GCZI…AN4I to GCIM…FPUU.",
+      "parties": [
+        "GCZIQ3BA2QUPWDDGOP3M5BSZGP57LJU5NIHVRAXVESJBNK5IK2WWAN4I",
+        "GCIMKMBMZ6NRQZNS7QOBU5RB3VAPNFNAR2WDIXCDOHWZSYEU3KEYFPUU"
+      ],
+      "topics": [
+        "GCZIQ3BA2QUPWDDGOP3M5BSZGP57LJU5NIHVRAXVESJBNK5IK2WWAN4I",
+        "GCIMKMBMZ6NRQZNS7QOBU5RB3VAPNFNAR2WDIXCDOHWZSYEU3KEYFPUU"
+      ],
+      "data": {}
+    }
+  ]
+}

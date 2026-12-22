@@ -4,6 +4,7 @@ import { Command } from "commander";
 import { check } from "./commands/check.js";
 import { demoSetup } from "./commands/demo-setup.js";
 import { discover } from "./commands/discover.js";
+import { logExport } from "./commands/log-export.js";
 import { extendTtl } from "./commands/extend-ttl.js";
 
 const program = new Command();
@@ -47,6 +48,16 @@ program
   .option("-n, --network <name>", "testnet or local", "testnet")
   .option("--json", "print the full result as JSON", false)
   .action(async (token: string, opts: Omit<Parameters<typeof check>[0], "token">) => check({ ...opts, token }));
+
+program
+  .command("log-export")
+  .description("Save a token's chain events to a JSON file, merging with what it already holds. Run it at least weekly: RPC keeps about 7 days of events.")
+  .argument("<token>", "token contract address (C...)")
+  .requiredOption("-o, --out <file>", "JSON file to write, e.g. deployments/testnet-log.json")
+  .option("--csv <file>", "also write the whole log as CSV")
+  .option("--from <ledger>", "first ledger for a new file (defaults to the oldest the RPC has)", (v) => Number(v))
+  .option("-n, --network <name>", "testnet or local", "testnet")
+  .action(async (token: string, opts: { out: string; csv?: string; from?: number; network: string }) => logExport({ ...opts, token }));
 
 program.parseAsync().catch((err: unknown) => {
   process.stderr.write(`${err instanceof Error ? err.message : String(err)}\n`);
