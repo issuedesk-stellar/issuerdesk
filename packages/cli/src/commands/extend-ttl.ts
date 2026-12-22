@@ -9,11 +9,20 @@ import { log, repoRoot } from "../output.js";
  * code), plus any extra contracts given. Anyone can pay for an extension; no
  * role is needed. The secret comes from ISSUERDESK_SECRET or the local key store.
  */
-export async function extendTtl(opts: { network: string; token: string; days: number; extra: string[] }): Promise<void> {
+export async function extendTtl(opts: { network: string; token: string; days: number; extra: string[]; fundPayer?: boolean }): Promise<void> {
   const network = networkByName(opts.network);
   const chain = new RpcChain(network);
   const secret = process.env.ISSUERDESK_SECRET;
-  const payer = secret ? Keypair.fromSecret(secret) : openKeyStore(repoRoot(), network.name).get("deployer");
+  let payer: Keypair;
+  if (opts.fundPayer) {
+    // A throwaway key funded by Friendbot (testnet and local only), so a
+    // scheduled job needs no stored secret.
+    payer = Keypair.random();
+    await chain.fund(payer.publicKey());
+    log(`Paying with a new Friendbot-funded key ${shortAddress(payer.publicKey())}`);
+  } else {
+    payer = secret ? Keypair.fromSecret(secret) : openKeyStore(repoRoot(), network.name).get("deployer");
+  }
   const d = await discoverToken(chain, opts.token);
   if (!d.token) throw new Error(`No regulated token found at ${opts.token}.`);
   const contracts = [...new Set([...d.contracts.filter((c) => c.exists).map((c) => c.address), ...opts.extra])];

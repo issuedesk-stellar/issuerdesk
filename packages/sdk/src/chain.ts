@@ -58,7 +58,7 @@ export interface ChainClient {
   submit(signer: Signer, op: xdr.Operation): Promise<TxResult>;
 }
 
-/** A funded-or-not placeholder source for read-only simulations. */
+/** A source account for read-only simulations; it need not be funded. */
 const SIMULATION_SOURCE = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF";
 
 const BASE_FEE = "10000";

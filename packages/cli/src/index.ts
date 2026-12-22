@@ -29,12 +29,13 @@ program
 
 program
   .command("extend-ttl")
-  .description("Extend the time to live of a token's contracts and code. Pays with ISSUERDESK_SECRET or the local deployer key.")
+  .description("Extend the time to live of a token's contracts and code. Pays with ISSUERDESK_SECRET, the local deployer key, or a Friendbot-funded key (--fund-payer).")
   .argument("<token>", "token contract address (C...)")
   .option("-n, --network <name>", "testnet or local", "testnet")
   .option("--days <n>", "new time to live in days", (v) => Number(v), 14)
   .option("--extra <contracts...>", "more contracts to extend, such as investor identity contracts", [])
-  .action(async (token: string, opts: { network: string; days: number; extra: string[] }) => extendTtl({ ...opts, token }));
+  .option("--fund-payer", "pay with a new key funded by Friendbot instead of a stored key", false)
+  .action(async (token: string, opts: { network: string; days: number; extra: string[]; fundPayer: boolean }) => extendTtl({ ...opts, token }));
 
 program
   .command("check")
