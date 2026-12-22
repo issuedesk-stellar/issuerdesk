@@ -246,7 +246,17 @@ export class FakeChain implements ChainClient {
       case "get_supply_limit":
         return map<bigint>("limit")[a[0]] ?? 0n;
       case "get_supply_count":
-        return 0n;
+        return map<bigint>("supply")[a[0]] ?? 0n;
+      case "preset_supply_count":
+        ensureWrite();
+        map<bigint>("supply")[a[0]] = a[1];
+        return;
+      case "preset_id_balance":
+        ensureWrite();
+        map<bigint>("idBalance")[`${a[0]}|${a[1]}`] = a[2];
+        return;
+      case "get_id_balance":
+        return map<bigint>("idBalance")[`${a[0]}|${a[1]}`] ?? 0n;
       case "set_time_transfer_limit":
         ensureWrite();
         (map<unknown[]>("windows")[a[0]] ??= []).push(a[1]);

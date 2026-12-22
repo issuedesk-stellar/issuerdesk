@@ -24,3 +24,8 @@ test-results/
 # Soroban test snapshots
 test_snapshots/
 deployments/local.json
+
+# Generated from deployments/ before each web build
+apps/web/lib/generated/
+apps/web/public/wasm/
+apps/web/next-env.d.ts

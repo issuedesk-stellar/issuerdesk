@@ -4,8 +4,8 @@ import { fromHex } from "../bytes.js";
 import { CORE_LABELS, MODULES, type ContractKind, type ModuleKind } from "../kinds.js";
 import { networkByName } from "../network.js";
 import { sc } from "../scval.js";
-import { validateConfig, type DeployConfig } from "./config.js";
-import { deployStep, invokeStep, moduleSetupSteps, uploadStep, type PlannedStep } from "./steps.js";
+import { validateConfig, validateModule, type DeployConfig, type ModuleConfig } from "./config.js";
+import { deployStep, invokeStep, moduleSetupSteps, uploadStep, type ModulePreset, type PlannedStep } from "./steps.js";
 
 /** Addresses of every contract a plan creates or uses. */
 export interface StackAddresses {
@@ -238,4 +238,54 @@ export function buildDeployPlan(config: DeployConfig): DeployPlan {
   }
 
   return { config, addresses: a, steps };
+}
+
+/**
+ * Steps that add one rule module to a token that already exists: upload the
+ * code if needed, deploy the module, bind it, connect the registry, load
+ * existing balances (preset), set the policy, and register it on its hooks.
+ * `planId` fixes the module's address so an interrupted run resumes.
+ */
+export function addModulePlan(args: {
+  networkPassphrase: string;
+  planId: string;
+  config: ModuleConfig;
+  token: string;
+  compliance: string;
+  identityRegistry: string;
+  /** Deploys the module and becomes its admin; also the operator, so it needs the manager role on compliance. */
+  operator: string;
+  preset?: ModulePreset;
+  decimals?: number;
+}): { address: string; steps: PlannedStep[] } {
+  const problems = validateModule(args.config);
+  if (problems.length) throw new Error(problems.join(" "));
+  const key = `module:${args.token}:${args.config.kind}`;
+  const salt = saltFor(args.planId, key);
+  const address = contractIdFor(args.networkPassphrase, args.operator, salt);
+  const info = MODULES[args.config.kind];
+  const steps: PlannedStep[] = [
+    uploadStep(args.config.kind, info.label.toLowerCase()),
+    deployStep({
+      key: `deploy:${key}`,
+      kind: args.config.kind,
+      title: `Deploy the ${info.label} rule`,
+      detail: info.description,
+      deployer: args.operator,
+      address,
+      salt,
+      constructorArgs: [sc.address(args.operator), sc.address(args.operator)],
+    }),
+    ...moduleSetupSteps({
+      module: address,
+      config: args.config,
+      token: args.token,
+      compliance: args.compliance,
+      identityRegistry: args.identityRegistry,
+      operator: args.operator,
+      ...(args.preset ? { preset: args.preset } : {}),
+      ...(args.decimals !== undefined ? { decimals: args.decimals } : {}),
+    }),
+  ];
+  return { address, steps };
 }
