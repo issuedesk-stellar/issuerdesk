@@ -1,6 +1,6 @@
 import type { ChainClient } from "./chain.js";
 import { MANAGER_ROLE } from "./kinds.js";
-import { sc } from "./scval.js";
+import { native, sc } from "./scval.js";
 
 /**
  * Who may do what, as enforced by the example contracts at v0.8.0:
@@ -74,14 +74,25 @@ export function describeRequirement(req: Requirement): string {
   }
 }
 
+/**
+ * Whether `account` holds the manager role. Some contracts (the identity
+ * registry example) use the role without exporting `has_role`, so when the
+ * call is not available the role is read from storage, where
+ * stellar-access keeps it under `HasRole(account, role)`.
+ */
 export async function hasManagerRole(chain: ChainClient, contract: string, account: string): Promise<boolean> {
   const res = await chain.tryRead<number | null | undefined>(contract, "has_role", [sc.address(account), sc.symbol(MANAGER_ROLE)]);
-  return res.ok && res.value !== null && res.value !== undefined;
+  if (res.ok) return res.value !== null && res.value !== undefined;
+  const key = sc.vec([sc.symbol("HasRole"), sc.address(account), sc.symbol(MANAGER_ROLE)]);
+  return (await chain.readPersistentEntry(contract, key)) !== null;
 }
 
+/** The contract's admin: `get_admin`, or the `Admin` instance-storage entry when that call is not exported. */
 export async function getAdmin(chain: ChainClient, contract: string): Promise<string | null> {
   const res = await chain.tryRead<string | null | undefined>(contract, "get_admin");
-  return res.ok ? (res.value ?? null) : null;
+  if (res.ok) return res.value ?? null;
+  const v = await chain.readInstanceEntry(contract, sc.vec([sc.symbol("Admin")]));
+  return v ? native<string>(v) : null;
 }
 
 export async function getOwner(chain: ChainClient, contract: string): Promise<string | null> {

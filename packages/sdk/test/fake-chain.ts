@@ -112,10 +112,16 @@ export class FakeChain implements ChainClient {
     if (override instanceof ContractPanic) throw override;
     if (override !== undefined) return override;
 
+    // Like the real example, the identity registry uses AccessControl
+    // internally but does not export its getters.
+    if (c.kind === "identity_registry" && (method === "get_admin" || method === "has_role")) {
+      throw new Error(`HostError: trying to invoke non-existent contract function ${method}`);
+    }
+
     switch (method) {
       // AccessControl / Ownable
       case "get_admin":
-        return c.args[0];
+        return c.kind === "token" ? c.args[2] : c.args[0];
       case "get_owner":
         return c.kind === "token" ? null : c.args[0];
       case "has_role":
@@ -308,11 +314,23 @@ export class FakeChain implements ChainClient {
   }
 
   async readPersistentEntry(contractId: string, key: xdr.ScVal): Promise<xdr.ScVal | null> {
-    const k = scValToNative(key) as [string, string];
+    const k = scValToNative(key) as [string, string, string?];
     const c = this.contracts.get(contractId);
-    if (!c || k[0] !== "Registry") return null;
+    if (!c) return null;
+    if (k[0] === "HasRole") {
+      const manager = c.kind === "token" ? c.args[3] : c.args[1];
+      return k[1] === manager && k[2] === "manager" ? xdr.ScVal.scvU32(0) : null;
+    }
+    if (k[0] !== "Registry") return null;
     const irs = (c.state.irs as Record<string, string> | undefined)?.[k[1]];
     return irs ? Address.fromString(irs).toScVal() : null;
+  }
+
+  async readInstanceEntry(contractId: string, key: xdr.ScVal): Promise<xdr.ScVal | null> {
+    const k = scValToNative(key) as [string];
+    const c = this.contracts.get(contractId);
+    if (!c || k[0] !== "Admin") return null;
+    return Address.fromString((c.kind === "token" ? c.args[2] : c.args[0]) as string).toScVal();
   }
 
   async latestLedger(): Promise<number> {

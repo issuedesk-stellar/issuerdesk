@@ -27,13 +27,21 @@ export async function extendTtl(opts: { network: string; token: string; days: nu
   for (const c of contracts) log(`  ${shortAddress(c)}`);
   // Rent grows with entry size and duration; code entries are large, so they go in small batches.
   const signer = keypairSigner(payer);
-  const batches: [string[], string[]][] = [];
-  for (let i = 0; i < contracts.length; i += 20) batches.push([contracts.slice(i, i + 20), []]);
-  const codes = [...hashes];
-  for (let i = 0; i < codes.length; i += 2) batches.push([[], codes.slice(i, i + 2)]);
-  for (const [cs, hs] of batches) {
+  for (const [cs, hs] of ttlBatches(contracts, [...hashes])) {
     const tx = await chain.extendTtl(signer, cs, hs, ledgers);
     log(`  extended ${cs.length ? `${cs.length} contracts` : `${hs.length} code entries`}: ${tx.hash}`);
   }
   log("Done.");
+}
+
+/**
+ * Splits an extension into transactions: contract instances 20 at a time,
+ * code entries 2 at a time. Extending many large code entries in one
+ * transaction asks for a resource fee above the uint32 limit (D-014).
+ */
+export function ttlBatches(contracts: string[], codes: string[]): [string[], string[]][] {
+  const batches: [string[], string[]][] = [];
+  for (let i = 0; i < contracts.length; i += 20) batches.push([contracts.slice(i, i + 20), []]);
+  for (let i = 0; i < codes.length; i += 2) batches.push([[], codes.slice(i, i + 2)]);
+  return batches;
 }

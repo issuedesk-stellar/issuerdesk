@@ -1,5 +1,6 @@
 export * from "./address.js";
 export * from "./amounts.js";
+export * from "./assets.js";
 export * from "./bytes.js";
 export * from "./calls.js";
 export * from "./chain.js";

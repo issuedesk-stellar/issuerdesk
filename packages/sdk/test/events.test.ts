@@ -68,6 +68,14 @@ describe("event log", () => {
     expect(logToCsv([])).toBe(`${header}\r\n`);
   });
 
+  it("adds private notes only when asked", () => {
+    const e = { ...decodeEvent(raw([sym("mint"), addr(A)], xdr.ScVal.scvVoid()), "token"), txHash: "ab".repeat(32) };
+    const [header, row] = logToCsv([e], { [e.txHash]: "Subscription round 1" }).trimEnd().split("\r\n");
+    expect(header!.endsWith(",note")).toBe(true);
+    expect(row!.endsWith('"Subscription round 1"')).toBe(true);
+    expect(logToCsv([e]).includes("Subscription")).toBe(false);
+  });
+
   it("merges saved and new events without duplicates, in order", () => {
     const a = decodeEvent(raw([sym("mint"), addr(A)], xdr.ScVal.scvVoid(), 1), "token");
     const b = decodeEvent(raw([sym("mint"), addr(B)], xdr.ScVal.scvVoid(), 2), "token");

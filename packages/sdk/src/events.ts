@@ -363,7 +363,12 @@ function csvCell(v: string): string {
   return `"${s.replaceAll('"', '""')}"`;
 }
 
-export function logToCsv(events: LogEvent[]): string {
+/**
+ * CSV of the events. `notes` (by transaction hash) adds a "note" column, for
+ * reasons the user kept privately next to their own transactions.
+ */
+export function logToCsv(events: LogEvent[], notes?: Record<string, string>): string {
+  const columns: string[] = [...CSV_COLUMNS, ...(notes ? ["note"] : [])];
   const rows = events.map((e) =>
     [
       String(e.ledger),
@@ -377,9 +382,10 @@ export function logToCsv(events: LogEvent[]): string {
       e.txHash,
       JSON.stringify(e.topics),
       JSON.stringify(e.data),
+      ...(notes ? [notes[e.txHash] ?? ""] : []),
     ].map(csvCell).join(","),
   );
-  return `${CSV_COLUMNS.join(",")}\r\n${rows.join("\r\n")}${rows.length ? "\r\n" : ""}`;
+  return `${columns.join(",")}\r\n${rows.join("\r\n")}${rows.length ? "\r\n" : ""}`;
 }
 
 /** A saved log file, as written by `issuerdesk log-export`. */

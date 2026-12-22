@@ -2,6 +2,7 @@ import {
   Account,
   Address,
   Contract,
+  Keypair,
   Operation,
   SorobanDataBuilder,
   TransactionBuilder,
@@ -10,6 +11,7 @@ import {
   type Transaction,
 } from "@stellar/stellar-sdk";
 
+import { decodeTrustline, trustlineKey, type Trustline } from "./assets.js";
 import { fromHex, toHex } from "./bytes.js";
 import { ContractCallError, parseContractErrorCode } from "./errors.js";
 import type { NetworkConfig } from "./network.js";
@@ -48,6 +50,8 @@ export interface ChainClient {
   contractWasmHash(contractId: string): Promise<string | null>;
   /** Reads a raw persistent storage value of a contract, or null when absent. */
   readPersistentEntry(contractId: string, key: xdr.ScVal): Promise<xdr.ScVal | null>;
+  /** Reads a value from a contract's instance storage, or null when absent. */
+  readInstanceEntry(contractId: string, key: xdr.ScVal): Promise<xdr.ScVal | null>;
   latestLedger(): Promise<number>;
   /** Latest ledger sequence and its close time in Unix seconds (what contracts see as the timestamp). */
   latestLedgerInfo(): Promise<{ sequence: number; timestamp: number }>;
@@ -166,6 +170,19 @@ export class RpcChain implements ChainClient {
     return entry.val.contractData.val;
   }
 
+  async readInstanceEntry(contractId: string, key: xdr.ScVal): Promise<xdr.ScVal | null> {
+    const res = await withRetry(() => this.server.getLedgerEntries(this.instanceKey(contractId)));
+    const entry = res.entries[0];
+    if (!entry || entry.val.type !== "contractData") return null;
+    const val = entry.val.contractData.val;
+    if (val.type !== "scvContractInstance") return null;
+    const want = key.toXDR("base64");
+    for (const item of val.instance.storage ?? []) {
+      if (item.key.toXDR("base64") === want) return item.val;
+    }
+    return null;
+  }
+
   async latestLedger(): Promise<number> {
     return (await withRetry(() => this.server.getLatestLedger())).sequence;
   }
@@ -254,6 +271,30 @@ export class RpcChain implements ChainClient {
       throw new ContractCallError(`Transaction ${sent.hash} failed. ${events}`);
     }
     throw new Error(`Transaction ${sent.hash} was not confirmed in time. It may still succeed; check it before retrying.`);
+  }
+
+  /** Whether a classic account exists (is funded). */
+  async accountExists(address: string): Promise<boolean> {
+    const key = xdr.LedgerKey.account(new xdr.LedgerKeyAccount({ accountId: Keypair.fromPublicKey(address).xdrAccountId() }));
+    const res = await withRetry(() => this.server.getLedgerEntries(key));
+    return res.entries.length > 0;
+  }
+
+  /** The account's trustline to a classic asset, or null when it has none. */
+  async trustline(account: string, code: string, issuer: string): Promise<Trustline | null> {
+    const res = await withRetry(() => this.server.getLedgerEntries(trustlineKey(account, code, issuer)));
+    const entry = res.entries[0];
+    return entry ? decodeTrustline(entry.val) : null;
+  }
+
+  /** Signs and submits one classic (non-contract) operation, such as adding a trustline. */
+  async submitClassic(signer: Signer, op: xdr.Operation): Promise<TxResult> {
+    const account = await this.server.getAccount(signer.address);
+    const tx = new TransactionBuilder(account, { fee: BASE_FEE, networkPassphrase: this.network.networkPassphrase })
+      .addOperation(op)
+      .setTimeout(300)
+      .build();
+    return this.signAndSend(signer, tx);
   }
 
   /** Funds a testnet or local account through Friendbot. */

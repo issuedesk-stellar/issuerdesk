@@ -19,7 +19,8 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:live": "vitest run -c vitest.live.config.ts"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.5.0"
