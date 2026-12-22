@@ -1,0 +1,31 @@
+{
+  "name": "@issuerdesk/cli",
+  "version": "0.1.0",
+  "description": "IssuerDesk command line: deploy, inspect, check transfers and export logs of SEP-57 regulated tokens on Stellar testnet.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "issuerdesk": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "cli": "node dist/index.js"
+  },
+  "dependencies": {
+    "@issuerdesk/sdk": "workspace:*",
+    "@stellar/stellar-sdk": "17.5.0",
+    "commander": "^15.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.19.0",
+    "eslint": "^9.39.5",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

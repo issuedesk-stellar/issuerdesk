@@ -18,3 +18,4 @@ export * from "./deploy/plan.js";
 export * from "./deploy/progress.js";
 export * from "./deploy/runner.js";
 export * from "./deploy/steps.js";
+export * from "./investors.js";
