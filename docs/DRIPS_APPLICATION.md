@@ -37,17 +37,17 @@ To be completed by the maintainer.
 
 ## Supporting links (up to 10)
 
-Real links available now:
+Real links:
 
 1. Demo token on the explorer: https://stellar.expert/explorer/testnet/contract/CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S
 2. Compliance contract with seven rule modules: https://stellar.expert/explorer/testnet/contract/CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU
 3. A transfer that succeeded after the country rule was fixed: https://stellar.expert/explorer/testnet/tx/d448c5a6bcda4df73fc7d094c62d1ddb692330bc95c181c49d0774bf567f5d78
 4. A wallet recovery that moved a frozen balance: https://stellar.expert/explorer/testnet/tx/44ec888711a5bb9df38fe61f199eb8aacb97402deee5965bfd14467858e313d6
+5. Repository: https://github.com/vaultkit-stellar/issuerdesk
+6. Starter issues (18, with done criteria and test steps): https://github.com/vaultkit-stellar/issuerdesk/issues?q=is%3Aissue+label%3A%22starter+issue%22
+7. Architecture and decisions: https://github.com/vaultkit-stellar/issuerdesk/blob/main/docs/ARCHITECTURE.md and https://github.com/vaultkit-stellar/issuerdesk/blob/main/docs/DECISIONS.md
 
-Add when they exist (do not invent them before):
+Add when it exists (do not invent it before):
 
-5. The public repository.
-6. The live demo on Vercel.
-7. `README.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` and `docs/CONCEPTS.md` on GitHub.
-8. The open issues list filtered by the starter issues.
+8. The live demo on Vercel.
 9. A short demo video of the main flow, if one is recorded.
