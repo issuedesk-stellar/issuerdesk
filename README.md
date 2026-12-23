@@ -4,6 +4,7 @@ A web console for issuers to deploy and run SEP-57 regulated tokens on
 Stellar (OpenZeppelin stellar-contracts v0.8.0), and to see exactly why a
 transfer would be refused. **Testnet, unaudited.**
 
+[![CI](https://github.com/vaultkit-stellar/issuerdesk/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vaultkit-stellar/issuerdesk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 ## Proof: the demo token on testnet
@@ -81,8 +82,15 @@ Other open-source RWA projects on Stellar, read on 22 December 2026:
 
 ## Quick start
 
-You need Node 22.12 or later and pnpm 10. Clone this repository, go into
-its folder, then:
+You need Node 22.12 or later and pnpm 10.
+
+```bash
+git clone https://github.com/vaultkit-stellar/issuerdesk.git
+```
+
+```bash
+cd issuerdesk
+```
 
 ```bash
 pnpm install
@@ -219,6 +227,6 @@ weekly in a separate workflow.
 
 Read [CONTRIBUTING.md](./CONTRIBUTING.md). Starter tasks, each with context,
 done criteria, files and test steps, are in [docs/issues](./docs/issues) and
-in the repository's open issues.
+in the repository's [open issues](https://github.com/vaultkit-stellar/issuerdesk/issues).
 
 MIT licensed. The contracts in `contracts/` are © OpenZeppelin, MIT.
