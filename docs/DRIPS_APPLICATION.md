@@ -43,9 +43,9 @@ Real links:
 2. Compliance contract with seven rule modules: https://stellar.expert/explorer/testnet/contract/CAECTA43RMYZ5G7MC57HHSTLBEYTZ4HG6NRCYRXFUATBVNKMOTKPXBMU
 3. A transfer that succeeded after the country rule was fixed: https://stellar.expert/explorer/testnet/tx/d448c5a6bcda4df73fc7d094c62d1ddb692330bc95c181c49d0774bf567f5d78
 4. A wallet recovery that moved a frozen balance: https://stellar.expert/explorer/testnet/tx/44ec888711a5bb9df38fe61f199eb8aacb97402deee5965bfd14467858e313d6
-5. Repository: https://github.com/vaultkit-stellar/issuerdesk
-6. Starter issues (18, with done criteria and test steps): https://github.com/vaultkit-stellar/issuerdesk/issues?q=is%3Aissue+label%3A%22starter+issue%22
-7. Architecture and decisions: https://github.com/vaultkit-stellar/issuerdesk/blob/main/docs/ARCHITECTURE.md and https://github.com/vaultkit-stellar/issuerdesk/blob/main/docs/DECISIONS.md
+5. Repository: https://github.com/issuedesk-stellar/issuerdesk
+6. Starter issues (18, with done criteria and test steps): https://github.com/issuedesk-stellar/issuerdesk/issues?q=is%3Aissue+label%3A%22starter+issue%22
+7. Architecture and decisions: https://github.com/issuedesk-stellar/issuerdesk/blob/main/docs/ARCHITECTURE.md and https://github.com/issuedesk-stellar/issuerdesk/blob/main/docs/DECISIONS.md
 
 8. Live demo (testnet, works without a wallet): https://issuerdesk-five.vercel.app
 

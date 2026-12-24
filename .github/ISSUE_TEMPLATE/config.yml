@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a security vulnerability
-    url: https://github.com/vaultkit-stellar/issuerdesk/security/advisories/new
+    url: https://github.com/issuedesk-stellar/issuerdesk/security/advisories/new
     about: Use the repository's Security tab to report privately. Do not open a public issue.
