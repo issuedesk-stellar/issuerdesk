@@ -9,6 +9,8 @@ transfer would be refused. **Testnet, unaudited.**
 
 ## Proof: the demo token on testnet
 
+**Live demo: https://issuerdesk-five.vercel.app** (testnet, unaudited; no wallet needed to look around).
+
 A demo token was deployed on testnet with this repository's own script
 (`scripts/deploy-testnet.sh`) on 22 December 2026, starting at ledger
 6379061. Every address and hash below comes from

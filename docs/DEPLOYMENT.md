@@ -95,6 +95,13 @@ The app is a standard Next.js build with no API routes and no secrets.
 3. Environment variable (optional): `NEXT_PUBLIC_ISSUERDESK_NETWORK=testnet`.
    This is the default.
 
+The public demo at https://issuerdesk-five.vercel.app was deployed this way from the command line:
+create the project with Root Directory `apps/web` and Node 22, then run
+`vercel deploy --prod` at the repository root. `.vercelignore` keeps the Rust
+`target/` folder and `node_modules` out of the upload. Keep Vercel's deployment
+protection on **Standard** so previews stay private and the production
+domain is public.
+
 The build copies the demo deployment, its saved log and the contract WASM
 into the app (`apps/web/scripts/sync-demo.mjs`). Redeploy after the demo log
 workflow commits, or connect the repository so every push redeploys.

@@ -47,7 +47,8 @@ Real links:
 6. Starter issues (18, with done criteria and test steps): https://github.com/vaultkit-stellar/issuerdesk/issues?q=is%3Aissue+label%3A%22starter+issue%22
 7. Architecture and decisions: https://github.com/vaultkit-stellar/issuerdesk/blob/main/docs/ARCHITECTURE.md and https://github.com/vaultkit-stellar/issuerdesk/blob/main/docs/DECISIONS.md
 
+8. Live demo (testnet, works without a wallet): https://issuerdesk-five.vercel.app
+
 Add when it exists (do not invent it before):
 
-8. The live demo on Vercel.
 9. A short demo video of the main flow, if one is recorded.

@@ -29,3 +29,6 @@ deployments/local.json
 apps/web/lib/generated/
 apps/web/public/wasm/
 apps/web/next-env.d.ts
+
+# Vercel CLI link (local only)
+.vercel/

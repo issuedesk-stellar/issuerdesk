@@ -1,0 +1,11 @@
+# Keep Vercel uploads to the source the web build needs
+target
+**/node_modules
+**/.next
+**/dist
+**/test-results
+**/playwright-report
+.env
+.env.*
+!.env.example
+deployments/local.json
