@@ -3,8 +3,8 @@
   "network": "testnet",
   "token": "CCH2BYEAWHFPKK2KPC7MKORQATV5UX54F57CASC3C4FSKXUEVUDDU75S",
   "completeFrom": 6379061,
-  "throughLedger": 6468716,
-  "exportedAt": "2026-12-27T10:27:23.223Z",
+  "throughLedger": 6486923,
+  "exportedAt": "2026-12-28T11:44:36.677Z",
   "events": [
     {
       "id": "0027397858374250496-0000000000",
