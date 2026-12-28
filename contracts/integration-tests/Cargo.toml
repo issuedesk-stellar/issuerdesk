@@ -20,7 +20,7 @@ stellar-contract-utils = { workspace = true }
 stellar-macros = { workspace = true }
 stellar-tokens = { workspace = true }
 ed25519-dalek = { workspace = true }
-sha2 = "0.10"
+sha2 = "0.11"
 serde_json = "1"
 hex = "0.4"
 rwa-claim-issuer-example = { path = "../claim-issuer" }
